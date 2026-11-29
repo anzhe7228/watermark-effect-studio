@@ -1992,6 +1992,125 @@
             </div>
           </div>
 
+          <div id="rippleExtraBox" style="display:none;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+            <div class="row-between">
+              <span class="card-sub" style="color:#b8eeff;font-weight:600;">澄波叠影 · 四重水滴双廓倒影参数</span>
+              <label class="switch" style="font-size:10.5px;color:#aee6fa;" title="开启后将封闭孔洞一并化为澄澈水滴体；关闭则保留原图镂空">
+                <input type="checkbox" id="chkRippleFillCavity" /> 填实封闭孔洞
+              </label>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:5px;padding:6px 8px;background:rgba(130,210,250,0.07);border:1px solid rgba(130,210,250,0.24);border-radius:7px;">
+              <div class="row-between">
+                <span style="font-size:10.5px;color:#cef2ff;font-weight:600;">🎨 澄波水色预设（与下方 6 色填色方案同步）</span>
+                <button type="button" class="btn btn-sm" id="btnRippleShuffleSeed" style="padding:1px 6px;font-size:10px;" title="轮换水色渐变晕染排布">🎲 换水色</button>
+              </div>
+              <div id="rippleQuickPalRow" style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;">
+                <button type="button" class="six-palette-chip ripple-pal-btn" data-palid="pal_ripple_lime" style="padding:5px 6px;">
+                  <div class="six-palette-head"><span style="font-size:10.5px;">青柠澄波</span><span class="six-palette-tag">晴翠流光</span></div>
+                  <div class="six-dots"><span class="six-dot" style="background:#EEF68C"></span><span class="six-dot" style="background:#68BF88"></span><span class="six-dot" style="background:#BDECC6"></span><span class="six-dot" style="background:#8CD4CA"></span><span class="six-dot" style="background:#FFFAD6"></span><span class="six-dot" style="background:#4E9472"></span></div>
+                </button>
+                <button type="button" class="six-palette-chip ripple-pal-btn" data-palid="pal_ripple_sky" style="padding:5px 6px;">
+                  <div class="six-palette-head"><span style="font-size:10.5px;">晴澜樱雪</span><span class="six-palette-tag">冰蓝花影</span></div>
+                  <div class="six-dots"><span class="six-dot" style="background:#88C4F6"></span><span class="six-dot" style="background:#ABC4F4"></span><span class="six-dot" style="background:#EEF6FE"></span><span class="six-dot" style="background:#F7C6D4"></span><span class="six-dot" style="background:#6AA4E0"></span><span class="six-dot" style="background:#D6DCF8"></span></div>
+                </button>
+                <button type="button" class="six-palette-chip ripple-pal-btn" data-palid="pal_forest_breeze" style="padding:5px 6px;">
+                  <div class="six-palette-head"><span style="font-size:10.5px;">森野风吟</span><span class="six-palette-tag">清新森绿</span></div>
+                  <div class="six-dots"><span class="six-dot" style="background:#EFFCC6"></span><span class="six-dot" style="background:#D2EA8A"></span><span class="six-dot" style="background:#9AC847"></span><span class="six-dot" style="background:#679B26"></span><span class="six-dot" style="background:#39692A"></span><span class="six-dot" style="background:#8BB59E"></span></div>
+                </button>
+                <button type="button" class="six-palette-chip ripple-pal-btn" data-palid="pal_pinkblue_silver" style="padding:5px 6px;">
+                  <div class="six-palette-head"><span style="font-size:10.5px;">粉蓝银霜</span><span class="six-palette-tag">清甜水光</span></div>
+                  <div class="six-dots"><span class="six-dot" style="background:#A9E8FA"></span><span class="six-dot" style="background:#8ABFF9"></span><span class="six-dot" style="background:#F9C1E0"></span><span class="six-dot" style="background:#F6A1C7"></span><span class="six-dot" style="background:#F4E1F4"></span><span class="six-dot" style="background:#B8BDC4"></span></div>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-3" style="gap:6px;">
+              <div class="field">
+                <div class="field-head"><span>双层外水廓</span><span class="field-val" id="valRippleOuter">100%</span></div>
+                <input type="range" id="rngRippleOuter" min="0" max="140" step="1" value="100" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>菱纹浮光感</span><span class="field-val" id="valRippleTex">95%</span></div>
+                <input type="range" id="rngRippleTex" min="0" max="140" step="1" value="95" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>内描亮掐丝</span><span class="field-val" id="valRippleWire">100%</span></div>
+                <input type="range" id="rngRippleWire" min="0" max="140" step="1" value="100" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="gap:6px;">
+              <div class="field">
+                <div class="field-head"><span>水面倒影度</span><span class="field-val" id="valRippleReflect">44%</span></div>
+                <input type="range" id="rngRippleReflect" min="0" max="100" step="1" value="44" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>倒影波浪幅</span><span class="field-val" id="valRippleWave">25 px</span></div>
+                <input type="range" id="rngRippleWave" min="0" max="50" step="1" value="25" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>暖金透光晕</span><span class="field-val" id="valRippleSun">32%</span></div>
+                <input type="range" id="rngRippleSun" min="0" max="100" step="1" value="32" />
+              </div>
+            </div>
+
+            <div style="font-size:10.5px;color:#bce6f7;line-height:1.42;padding:5px 8px;background:rgba(120,200,245,0.08);border:1px solid rgba(120,200,245,0.22);border-radius:7px;">
+              💡 完整还原「外描19与外描9双层水晶水滴外廓 + 上清透下菱纹双层水滴折射 + 四向内描2彩色亮掐丝 + 244px波长水面波浪倒影 + 暖金透光晕」。
+            </div>
+          </div>
+
+          <div id="inkDewExtraBox" style="display:none;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+            <div class="row-between">
+              <span class="card-sub" style="color:#e2e6ee;font-weight:600;">玄墨凝露 · 水墨缎面水滴参数</span>
+              <div class="row" style="gap:6px;">
+                <label class="switch" style="font-size:10.5px;color:#ffb8b8;" title="若原图自带红色印章/朱砂点，开启后自动保留鲜红凝露质感">
+                  <input type="checkbox" id="chkInkKeepRed" checked /> 保留红印
+                </label>
+                <button type="button" class="btn btn-sm" id="btnInkShuffleSeed" style="padding:1px 6px;font-size:10px;" title="变换宣纸浓淡墨晕位置">🎲 换墨韵</button>
+              </div>
+            </div>
+
+            <div class="seg-group" id="inkModeSeg" style="display:flex;width:100%;">
+              <button type="button" class="seg-btn active" data-inkmode="wash" style="flex:1;padding:5px 4px;font-size:10.5px;" title="浓墨、苍灰与宣白自然交融晕染 + 10px白缎面 + 1.41自适应大小字凝露水滴">🖋️ 浓淡宣墨(原版)</button>
+              <button type="button" class="seg-btn" data-inkmode="deep" style="flex:1;padding:5px 4px;font-size:10.5px;" title="加重焦墨占比，呈现乌金玄玉般的厚重水墨凝露质感">🌑 苍劲焦墨(重墨)</button>
+            </div>
+
+            <div class="grid-3" style="gap:6px;">
+              <div class="field">
+                <div class="field-head"><span>浓墨深浅度</span><span class="field-val" id="valInkDark">68%</span></div>
+                <input type="range" id="rngInkDark" min="20" max="100" step="1" value="68" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>飞白墨韵差</span><span class="field-val" id="valInkWash">100%</span></div>
+                <input type="range" id="rngInkWash" min="0" max="140" step="1" value="100" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>白缎面柔光</span><span class="field-val" id="valInkSatin">100%</span></div>
+                <input type="range" id="rngInkSatin" min="0" max="140" step="1" value="100" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="gap:6px;">
+              <div class="field">
+                <div class="field-head"><span>凝露立体度</span><span class="field-val" id="valInkHeight">100%</span></div>
+                <input type="range" id="rngInkHeight" min="30" max="150" step="1" value="100" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>液态高光边</span><span class="field-val" id="valInkShine">88%</span></div>
+                <input type="range" id="rngInkShine" min="0" max="150" step="1" value="88" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>水墨微距影</span><span class="field-val" id="valInkShadow">52%</span></div>
+                <input type="range" id="rngInkShadow" min="0" max="100" step="1" value="52" />
+              </div>
+            </div>
+
+            <div style="font-size:10.5px;color:#d5dbe6;line-height:1.42;padding:5px 8px;background:rgba(190,200,218,0.08);border:1px solid rgba(190,200,218,0.22);border-radius:7px;">
+              💡 还原「宣纸浓淡墨韵晕染 + 1.41高折射双阶水滴(大字15px饱满/小字5px精致自动识别) + 10px白缎面柔润包边」，自带红印可原色保留。
+            </div>
+          </div>
+
           <div id="popularAnimeExtraBox" style="display:none;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
             <div class="row-between">
               <span class="card-sub" style="color:#ffd6e5;font-weight:600;">流行效果 · 自带图效叠加（黑芯 / 白芯双系）</span>
@@ -3007,6 +3126,8 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       { id: "ps01_satin_bevel", label: "仿PS立体", name: "缎面压纹平行立体釉", cat: "填色" },
       { id: "jade01_ice", label: "冰感玉石", name: "双层水滴冰裂温润玉", cat: "古风" },
       { id: "enamel01_cloisonne", label: "掐丝珐琅", name: "双脊内雕亮釉珐琅", cat: "填色" },
+      { id: "ripple01_crystal", label: "澄波叠影", name: "四重水滴双廓波浪倒影", cat: "填色" },
+      { id: "ink01_satin_dew", label: "玄墨凝露", name: "宣墨浓淡绸缎凝露水滴", cat: "古风" },
       { id: "m01_silver_gloss", label: "M01 亮面镀银", cat: "填色" },
       { id: "colorfill", label: "填色掐丝", cat: "填色" },
       { id: "gradient", label: "渐变掐丝", cat: "填色" },
@@ -3079,6 +3200,8 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       { id: "pal_emerald_gilt", name: "翠茗流金", tag: "清雅翠金", colors: ["#68DC80", "#2F9658", "#C2F29E", "#DFBA96", "#E56458", "#F8FCF9"] },
       { id: "pal_celadon_amber", name: "豆青桃琥", tag: "青釉粉金", colors: ["#89B89A", "#FCB6BA", "#F4C464", "#D4E6AE", "#F7F3DC", "#16426E"] },
       { id: "pal_cobalt_porcelain", name: "霁色青瓷", tag: "青花冷银", colors: ["#3E7BF0", "#86BEFA", "#2D4F8E", "#A6B6D4", "#DCE3EE", "#F8FAFE"] },
+      { id: "pal_ripple_lime", name: "青柠澄波", tag: "晴翠流光", colors: ["#EEF68C", "#68BF88", "#BDECC6", "#8CD4CA", "#FFFAD6", "#4E9472"] },
+      { id: "pal_ripple_sky", name: "晴澜樱雪", tag: "冰蓝花影", colors: ["#88C4F6", "#ABC4F4", "#EEF6FE", "#F7C6D4", "#6AA4E0", "#D6DCF8"] },
       { id: "pal_tea", name: "童话茶话会", tag: "甜美马卡龙", colors: ["#F7C6D4", "#B9E4D2", "#FBF0B9", "#BFE0F8", "#F7E3D4", "#E4C8F2"] },
       { id: "pal_peony", name: "牡丹玉瓷", tag: "古风青绿", colors: ["#C6ECEB", "#7AC4C6", "#53B4DC", "#5F87B0", "#F4DEC9", "#F0BDCD"] },
       { id: "pal_matcha", name: "桃粉抹茶", tag: "甜系物语", colors: ["#FAD6DF", "#FBA7B6", "#FD919C", "#DFEAAD", "#C9DE7C", "#95B83E"] },
@@ -3191,6 +3314,34 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       const c = document.createElement("canvas");
       c.width = 64; c.height = 64;
       return c;
+    }
+
+    const DIAMOND_RIPPLE_AUX_B64 = "data:image/webp;base64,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";
+    let _cachedDiamondRippleTile = null;
+    let _diamondRippleLoading = false;
+    function getDiamondRippleTile() {
+      if (_cachedDiamondRippleTile) return _cachedDiamondRippleTile;
+      if (!_diamondRippleLoading) {
+        _diamondRippleLoading = true;
+        const im = new Image();
+        im.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = im.naturalWidth || 256;
+          c.height = im.naturalHeight || 256;
+          c.getContext("2d").drawImage(im, 0, 0);
+          _cachedDiamondRippleTile = c;
+          if (typeof state !== "undefined" && state.fx && state.fx.version === "ripple01_crystal" && typeof scheduleRender === "function") {
+            scheduleRender(20);
+          }
+        };
+        im.src = DIAMOND_RIPPLE_AUX_B64;
+      }
+      const fb = document.createElement("canvas");
+      fb.width = 64; fb.height = 64;
+      const fg = fb.getContext("2d");
+      fg.fillStyle = "#808080";
+      fg.fillRect(0, 0, 64, 64);
+      return fb;
     }
 
     // Procedural shimmering gold-foil / metallic leaf grid tile
@@ -3386,7 +3537,23 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         enamelGlossSpec: 105,
         enamelSatinSheen: 95,
         enamelChroma: 115,
-        enamelShadowAlpha: 62
+        enamelShadowAlpha: 62,
+        rippleFillCavity: false,
+        rippleOuterAlpha: 100,
+        rippleTexAlpha: 95,
+        rippleWireAlpha: 100,
+        rippleReflectAlpha: 44,
+        rippleWaveAmp: 25,
+        rippleSunGlow: 32,
+        inkMode: "wash",
+        inkKeepRed: true,
+        inkSeed: 1,
+        inkDarkness: 68,
+        inkWashContrast: 100,
+        inkSatinAlpha: 100,
+        inkWaterHeight: 100,
+        inkSpecShine: 88,
+        inkShadowAlpha: 52
       }
     };
 
@@ -4690,7 +4857,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       };
 
       const isMultiFillActive = () =>
-        Boolean(fx.multiColorEnable || fx.version === "colorfill" || fx.version === "ps01_satin_bevel" || fx.version === "jade01_ice" || fx.version === "enamel01_cloisonne" || state.cavityColorMap.size > 0 || state.hasFreehandPaint);
+        Boolean(fx.multiColorEnable || fx.version === "colorfill" || fx.version === "ps01_satin_bevel" || fx.version === "jade01_ice" || fx.version === "enamel01_cloisonne" || fx.version === "ripple01_crystal" || state.cavityColorMap.size > 0 || state.hasFreehandPaint);
 
       const drawFreehandOutsideCavities = (targetCtx) => {
         if (!state.hasFreehandPaint || !state.fillPaintCanvas) return;
@@ -4829,7 +4996,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         const permPosOf = new Int32Array(palLen);
         perm.forEach((cIdx, pos) => { permPosOf[cIdx] = pos; });
 
-        const useAutoPal = fx.multiColorEnable || fx.version === "colorfill" || fx.version === "ps01_satin_bevel" || fx.version === "jade01_ice" || fx.version === "enamel01_cloisonne";
+        const useAutoPal = fx.multiColorEnable || fx.version === "colorfill" || fx.version === "ps01_satin_bevel" || fx.version === "jade01_ice" || fx.version === "enamel01_cloisonne" || fx.version === "ripple01_crystal";
         const blushSpots = [[0.28, 0.30], [0.72, 0.32], [0.32, 0.70], [0.70, 0.68]];
         // Precompute harmonious neighbor indices per palette slot (hue distance < 95 deg) so intra-stroke blends never turn muddy gray-brown!
         const palHsl = pal.map(hexToHsl);
@@ -6180,6 +6347,646 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
                 g = g * (1 - wireAmt) + wg * wireAmt;
                 b = b * (1 - wireAmt) + wb * wireAmt;
               }
+            }
+
+            od[p4] = Math.max(0, Math.min(255, Math.round(r * 255)));
+            od[p4 + 1] = Math.max(0, Math.min(255, Math.round(g * 255)));
+            od[p4 + 2] = Math.max(0, Math.min(255, Math.round(b * 255)));
+            od[p4 + 3] = a;
+          }
+        }
+        ocCtx.putImageData(ocImg, 0, 0);
+
+        outCtx.drawImage(outCrop, bx0, by0);
+        cleanupTemps();
+        return outC;
+      }
+
+      // ==================== 澄波叠影 (ripple01_crystal · 外描19/9双水滴廓 + 上清透下菱纹双水滴 + 内描2亮掐丝 + 244px波浪倒影) ====================
+      if (fx.version === "ripple01_crystal") {
+        const useCav = Boolean(fx.rippleFillCavity && fx.cavityEnable && cavityCount > 0);
+        const rpArr = new Uint8Array(total);
+        let minX = w, minY = h, maxX = -1, maxY = -1;
+        for (let i = 0; i < total; i++) {
+          const hVal = state.disabledCavities.has(compMap[i]) ? 0 : H[i];
+          const v = useCav ? Math.max(hVal, cavAlpha[i]) : hVal;
+          rpArr[i] = v;
+          if (v > 4) {
+            const x = i % w, y = (i / w) | 0;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+        if (maxX < minX) {
+          cleanupTemps();
+          return outC;
+        }
+
+        const curBgMode = state._renderingBgMode || state.bgMode;
+        const bgRef = (curBgMode === "original") ? bgCanvas : blurBgCanvas;
+        const mcFull = buildMultiColorRegionCanvas(rpArr);
+        const diamondTile = (state.customAuxUploaded && state.auxImg) ? state.auxImg : getDiamondRippleTile();
+
+        const outerK = Math.max(0, (fx.rippleOuterAlpha ?? 100) / 100);
+        const texK = Math.max(0, (fx.rippleTexAlpha ?? 95) / 100);
+        const wireK = Math.max(0, (fx.rippleWireAlpha ?? 100) / 100);
+        const reflK = Math.max(0, Math.min(1, (fx.rippleReflectAlpha ?? 44) / 100));
+        const waveAmpPx = Math.max(0, (fx.rippleWaveAmp ?? 25)) * rs;
+        const sunK = Math.max(0, Math.min(1, (fx.rippleSunGlow ?? 32) / 100));
+
+        const pad = Math.ceil(Math.max(30 * rs, waveAmpPx + 24 * rs));
+        const bx0 = Math.max(0, minX - pad), by0 = Math.max(0, minY - pad);
+        const bx1 = Math.min(w - 1, maxX + pad), by1 = Math.min(h - 1, maxY + pad);
+        const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
+
+        const cMaskWhite = mkTempCanvas(bw, bh);
+        cMaskWhite.getContext("2d").drawImage(mkAlpha(rpArr, 255, 255, 255), -bx0, -by0);
+
+        // Helper: 12-direction smooth outer expansion mask (width rPx) minus inner silhouette -> 外描边9 & 外描边19
+        const makeOuterRingCanvas = (rPx) => {
+          const expC = mkTempCanvas(bw, bh);
+          const eg = expC.getContext("2d");
+          const steps = 16;
+          for (let k = 0; k < steps; k++) {
+            const ang = (k / steps) * Math.PI * 2;
+            eg.drawImage(cMaskWhite, Math.cos(ang) * rPx, Math.sin(ang) * rPx);
+          }
+          // Also include 4-cardinal full reach (±rPx) as in tutorial X±19 / Y±19
+          eg.drawImage(cMaskWhite, rPx, 0);
+          eg.drawImage(cMaskWhite, -rPx, 0);
+          eg.drawImage(cMaskWhite, 0, rPx);
+          eg.drawImage(cMaskWhite, 0, -rPx);
+          eg.globalCompositeOperation = "destination-out";
+          eg.drawImage(cMaskWhite, 0, 0);
+          eg.globalCompositeOperation = "source-over";
+          return expC;
+        };
+
+        const mkAlphaField = (srcC, blurRad) => {
+          const bc = mkTempCanvas(bw, bh);
+          const bg = bc.getContext("2d", { willReadFrequently: true });
+          if (blurRad > 0.15) bg.filter = `blur(${blurRad.toFixed(2)}px)`;
+          bg.drawImage(srcC, 0, 0);
+          bg.filter = "none";
+          const d = bg.getImageData(0, 0, bw, bh).data;
+          const out = new Float32Array(bw * bh);
+          for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 3] / 255;
+          return out;
+        };
+
+        // Sample background crop & multi-color swatch crop
+        const bgCrop = mkTempCanvas(bw, bh);
+        const bgCropG = bgCrop.getContext("2d", { willReadFrequently: true });
+        if (curBgMode !== "transparent") {
+          bgCropG.drawImage(bgRef, -bx0, -by0, w, h);
+        } else {
+          bgCropG.drawImage(mcFull, -bx0, -by0);
+        }
+        const bgData = bgCropG.getImageData(0, 0, bw, bh).data;
+
+        const swCrop = mkTempCanvas(bw, bh);
+        const swG = swCrop.getContext("2d", { willReadFrequently: true });
+        swG.drawImage(mcFull, -bx0, -by0);
+        if (state.hasFreehandPaint && state.fillPaintCanvas) {
+          swG.drawImage(state.fillPaintCanvas, -bx0, -by0, w, h);
+        }
+        const swData = swG.getImageData(0, 0, bw, bh).data;
+
+        // Render tileable diamond-ripple texture crop (scaled to crisp jewel-like diamond facets matching showcase!)
+        const texCrop = mkTempCanvas(bw, bh);
+        const txG = texCrop.getContext("2d", { willReadFrequently: true });
+        const pat = txG.createPattern(diamondTile, "repeat");
+        if (pat) {
+          try {
+            if (typeof DOMMatrix !== "undefined" && pat.setTransform) {
+              const sc = Math.max(0.75, 1.42 * rs);
+              pat.setTransform(new DOMMatrix().scale(sc, sc));
+            }
+          } catch (_) {}
+          txG.fillStyle = pat;
+          txG.fillRect(0, 0, bw, bh);
+        }
+        const txData = txG.getImageData(0, 0, bw, bh).data;
+
+        // 0. Optional warm-gold sunbeam penetration glow ("神光 · 橙黄色模拟光线穿透水印")
+        if (sunK > 0.01) {
+          const sunC = mkTempCanvas(bw, bh);
+          const sg = sunC.getContext("2d");
+          const tintSun = mkTempCanvas(bw, bh);
+          const tsg = tintSun.getContext("2d");
+          tsg.drawImage(cMaskWhite, 0, 0);
+          tsg.globalCompositeOperation = "source-in";
+          tsg.fillStyle = "#ffd978";
+          tsg.fillRect(0, 0, bw, bh);
+          sg.filter = `blur(${Math.max(4, 16 * rs).toFixed(1)}px)`;
+          sg.globalAlpha = 0.75;
+          sg.drawImage(tintSun, 4 * rs, 5 * rs);
+          sg.filter = `blur(${Math.max(2, 7 * rs).toFixed(1)}px)`;
+          sg.globalAlpha = 0.55;
+          sg.drawImage(tintSun, -2 * rs, -2 * rs);
+          sg.filter = "none";
+          outCtx.save();
+          outCtx.globalCompositeOperation = "screen";
+          outCtx.globalAlpha = sunK * 0.72;
+          outCtx.drawImage(sunC, bx0, by0);
+          outCtx.restore();
+        }
+
+        // Assemble full crystal unit on masterCrop so we can ALSO generate the flipped 244px sinusoidal water reflection!
+        const masterCrop = mkTempCanvas(bw, bh);
+        const mCtx = masterCrop.getContext("2d");
+
+        const ovBlend = (b, s) => (b < 0.5 ? (2 * b * s) : (1 - 2 * (1 - b) * (1 - s)));
+
+        // Helper: Render crystal water-drop bevel pass on any silhouette alpha array
+        const renderWaterPassToCanvas = (alphaC, cfg) => {
+          const aRaw = mkAlphaField(alphaC, 0);
+          const hBlur = mkAlphaField(alphaC, Math.max(1.2, cfg.smoothPx * rs));
+          const step = Math.max(1, Math.round(cfg.stepPx * rs));
+          const lx = Math.cos(cfg.sunRad), ly = Math.sin(cfg.sunRad);
+          const resC = mkTempCanvas(bw, bh);
+          const rg = resC.getContext("2d");
+          const img = rg.createImageData(bw, bh);
+          const d = img.data;
+
+          for (let y = 0; y < bh; y++) {
+            const row = y * bw;
+            const ym = Math.max(0, y - step) * bw, yp = Math.min(bh - 1, y + step) * bw;
+            // Vertical normalized position inside motif for upper-clear (水滴2) vs lower-diamond-ripple (水滴1) transition
+            const wy = by0 + y;
+            const vNorm = Math.max(0, Math.min(1, (wy - minY) / Math.max(1, maxY - minY)));
+
+            for (let x = 0; x < bw; x++) {
+              const a = aRaw[row + x];
+              if (a < 0.015) continue;
+              const xm = Math.max(0, x - step), xp = Math.min(bw - 1, x + step);
+              const gx = (hBlur[row + xm] - hBlur[row + xp]) * cfg.gradGain;
+              const gy = (hBlur[ym + x] - hBlur[yp + x]) * cfg.gradGain;
+              const slope = Math.min(1, Math.hypot(gx, gy));
+              const nz = Math.sqrt(Math.max(0.04, 1 - slope * slope));
+
+              // Refracted lookup
+              const rx = Math.max(0, Math.min(bw - 1, Math.round(x - gx * cfg.distPx * rs)));
+              const ry = Math.max(0, Math.min(bh - 1, Math.round(y - gy * cfg.distPx * rs)));
+              const rp4 = (ry * bw + rx) * 4;
+              const p4 = (row + x) * 4;
+
+              let r, g, b;
+              if (cfg.useSwatch) {
+                // Blend vivid swatch color + refracted background ("环境颜色 300% + 色卡水滴1/水滴2")
+                const sr = swData[rp4] / 255, sg = swData[rp4 + 1] / 255, sb = swData[rp4 + 2] / 255;
+                const br = bgData[rp4] / 255, bgc = bgData[rp4 + 1] / 255, bb = bgData[rp4 + 2] / 255;
+                // Upper ~42% soft-feathers into 水滴2 (higher background refraction 31.72%, smooth crystal), lower ~58% shows rich 水滴1 + diamond caustic overlay!
+                const upperClearT = Math.max(0, Math.min(1, (0.56 - vNorm) / 0.30));
+                const bgMix = (curBgMode !== "transparent") ? (0.20 + 0.24 * upperClearT) : 0.06;
+                r = sr * (1 - bgMix) + br * bgMix;
+                g = sg * (1 - bgMix) + bgc * bgMix;
+                b = sb * (1 - bgMix) + bb * bgMix;
+                // Lift lively pastel luminosity ("环境颜色 300%")
+                r = Math.min(1, r * 1.08 + 0.04);
+                g = Math.min(1, g * 1.08 + 0.04);
+                b = Math.min(1, b * 1.08 + 0.04);
+
+                // Overlay diamond-ripple auxiliary map ("14: 辅助图 100% 覆盖") strongest in lower/mid crystal body, feathered softly at top ("软橡皮擦出水滴2")
+                if (texK > 0.01) {
+                  const rawTx = txData[p4] / 255;
+                  const txLum = Math.max(0, Math.min(1, 0.5 + (rawTx - 0.5) * 1.52));
+                  const texMask = (1 - upperClearT * 0.78) * Math.min(1.15, texK);
+                  const or = ovBlend(r, txLum), og = ovBlend(g, txLum), ob = ovBlend(b, txLum);
+                  r = Math.max(0, Math.min(1, r + (or - r) * texMask * 0.92));
+                  g = Math.max(0, Math.min(1, g + (og - g) * texMask * 0.92));
+                  b = Math.max(0, Math.min(1, b + (ob - b) * texMask * 0.92));
+                }
+              } else {
+                // Outer crystal bezel rings (水滴3 外描19 & 水滴4 外描9): high-refraction glassy ring refracting background & swatch!
+                const br = bgData[rp4] / 255, bgc = bgData[rp4 + 1] / 255, bb = bgData[rp4 + 2] / 255;
+                const sr = swData[p4] / 255, sg = swData[p4 + 1] / 255, sb = swData[p4 + 2] / 255;
+                if (curBgMode !== "transparent") {
+                  r = br * 0.76 + sr * 0.18 + 0.06;
+                  g = bgc * 0.76 + sg * 0.18 + 0.06;
+                  b = bb * 0.76 + sb * 0.18 + 0.06;
+                } else {
+                  r = sr * 0.62 + 0.34;
+                  g = sg * 0.62 + 0.34;
+                  b = sb * 0.62 + 0.36;
+                }
+              }
+
+              // Subtle glass rim depth + crisp specular highlight ("标注 100%, 高光尺寸 3%, 环境颜色 300%")
+              const ndotl = -(gx * lx + gy * ly);
+              const rimDark = Math.pow(slope, 2.2) * cfg.rimShade * Math.max(0.25, 1 - Math.max(0, ndotl));
+              r *= (1 - rimDark);
+              g *= (1 - rimDark);
+              b *= (1 - rimDark);
+
+              const specMain = Math.pow(Math.max(0, ndotl), cfg.specPow) * cfg.specGain;
+              const specRim = Math.pow(slope, 3.2) * Math.max(0, -ndotl) * cfg.bounceGain;
+              const hi = Math.min(0.98, specMain + specRim + (1 - nz) * 0.10);
+              r = r + (1 - r) * hi;
+              g = g + (1 - g) * hi;
+              b = b + (1 - b) * hi;
+
+              d[p4] = Math.max(0, Math.min(255, Math.round(r * 255)));
+              d[p4 + 1] = Math.max(0, Math.min(255, Math.round(g * 255)));
+              d[p4 + 2] = Math.max(0, Math.min(255, Math.round(b * 255)));
+              d[p4 + 3] = Math.round(a * 255);
+            }
+          }
+          rg.putImageData(img, 0, 0);
+          return resC;
+        };
+
+        // 1. 双层水晶外轮廓环: 外描边19 (水滴3, Y+4 + 下层Y+4黑覆盖影) + 外描边9 (水滴4)
+        if (outerK > 0.01) {
+          const r19 = Math.max(4, 15.0 * rs);
+          const r9 = Math.max(2, 7.2 * rs);
+          const ring19C = makeOuterRingCanvas(r19);
+          const ring9C = makeOuterRingCanvas(r9);
+          const yShift4 = Math.max(1, Math.round(3.6 * rs));
+
+          // Shadow of 水滴3 ("克隆水滴3改黑 -> 移动Y+4 -> 覆盖降低不透明度")
+          const sh19 = mkTempCanvas(bw, bh);
+          const sh19G = sh19.getContext("2d");
+          sh19G.filter = `blur(${(2.0 * rs).toFixed(1)}px)`;
+          sh19G.drawImage(ring19C, 0, yShift4 * 2);
+          sh19G.filter = "none";
+          sh19G.globalCompositeOperation = "source-in";
+          sh19G.fillStyle = "#14201c";
+          sh19G.fillRect(0, 0, bw, bh);
+          mCtx.save();
+          mCtx.globalAlpha = Math.min(0.60, 0.38 * outerK);
+          mCtx.drawImage(sh19, 0, 0);
+          mCtx.restore();
+
+          // 水滴3 on 外描19 (距离19.39%, 高度13px, 柔和度8%, 折射率1.22, 小太阳左上 ~195°)
+          const w3C = renderWaterPassToCanvas(ring19C, {
+            smoothPx: 4.2, stepPx: 2.4, gradGain: 2.75, distPx: 18,
+            sunRad: -2.75, rimShade: 0.48, specPow: 3.1, specGain: 0.98, bounceGain: 0.42, useSwatch: false
+          });
+          mCtx.save();
+          mCtx.globalAlpha = Math.min(1, 0.92 * outerK);
+          mCtx.drawImage(w3C, 0, yShift4);
+          mCtx.restore();
+
+          // 水滴4 on 外描9 (距离51.12%, 高度12px, 柔和度9%, 折射率1.28, 小太阳右上 ~-22°)
+          const w4C = renderWaterPassToCanvas(ring9C, {
+            smoothPx: 3.1, stepPx: 1.9, gradGain: 2.95, distPx: 32,
+            sunRad: -0.38, rimShade: 0.54, specPow: 2.9, specGain: 1.02, bounceGain: 0.46, useSwatch: false
+          });
+          mCtx.save();
+          mCtx.globalAlpha = Math.min(1, 0.97 * outerK);
+          mCtx.drawImage(w4C, 0, 0);
+          mCtx.restore();
+        }
+
+        // 2. 主体双层色卡水滴 (水滴1 + 菱格水波纹覆盖 + 水滴2上半截柔化清透折射)
+        const bodyWaterC = renderWaterPassToCanvas(cMaskWhite, {
+          smoothPx: 4.6, stepPx: 2.6, gradGain: 2.85, distPx: 20,
+          sunRad: -0.45, rimShade: 0.36, specPow: 2.9, specGain: 0.98, bounceGain: 0.36, useSwatch: true
+        });
+        mCtx.drawImage(bodyWaterC, 0, 0);
+
+        // 3. 顶部四向「内描边2」彩色+覆盖+添加立体亮掐丝 ("17:内描边2 + 18:色卡剪贴 + 内描边2文件夹[白黑白黑]覆盖 + 23:内描边2添加")
+        if (wireK > 0.01) {
+          const inOff = Math.max(1, Math.round(1.6 * rs));
+          const inner2Mask = mkTempCanvas(bw, bh);
+          const i2G = inner2Mask.getContext("2d");
+          // 4-corner (±2, ±2) eroded silhouette subtracted from cMaskWhite -> exact tutorial 内描边2!
+          const eroded = mkTempCanvas(bw, bh);
+          const erG = eroded.getContext("2d");
+          erG.drawImage(cMaskWhite, inOff, inOff);
+          erG.globalCompositeOperation = "destination-in";
+          erG.drawImage(cMaskWhite, -inOff, inOff);
+          erG.drawImage(cMaskWhite, inOff, -inOff);
+          erG.drawImage(cMaskWhite, -inOff, -inOff);
+          i2G.drawImage(cMaskWhite, 0, 0);
+          i2G.globalCompositeOperation = "destination-out";
+          i2G.drawImage(eroded, 0, 0);
+          i2G.globalCompositeOperation = "source-over";
+
+          // Colored inner2 base
+          const colInner = mkTempCanvas(bw, bh);
+          const ciG = colInner.getContext("2d");
+          ciG.drawImage(inner2Mask, 0, 0);
+          ciG.globalCompositeOperation = "source-in";
+          ciG.drawImage(swCrop, 0, 0);
+
+          const wWhite = mkTempCanvas(bw, bh);
+          const wwG = wWhite.getContext("2d");
+          wwG.drawImage(inner2Mask, 0, 0);
+          wwG.globalCompositeOperation = "source-in";
+          wwG.fillStyle = "#ffffff";
+          wwG.fillRect(0, 0, bw, bh);
+
+          const wBlack = mkTempCanvas(bw, bh);
+          const wbG = wBlack.getContext("2d");
+          wbG.drawImage(inner2Mask, 0, 0);
+          wbG.globalCompositeOperation = "source-in";
+          wbG.fillStyle = "#1d2824";
+          wbG.fillRect(0, 0, bw, bh);
+
+          // Folder [白(+2,+2), 黑(+2,-2), 白(-2,+2), 黑(-2,-2)] clipped to cMaskWhite
+          const wfFolder = mkTempCanvas(bw, bh);
+          const wfG = wfFolder.getContext("2d");
+          wfG.drawImage(wBlack, -inOff, -inOff);
+          wfG.drawImage(wWhite, inOff, -inOff);
+          wfG.drawImage(wBlack, -inOff, inOff);
+          wfG.drawImage(wWhite, inOff, inOff);
+          wfG.globalCompositeOperation = "destination-in";
+          wfG.drawImage(cMaskWhite, 0, 0);
+
+          const wfAdd = mkTempCanvas(bw, bh);
+          const waG = wfAdd.getContext("2d");
+          waG.filter = `blur(${(0.8 * rs).toFixed(1)}px)`;
+          waG.drawImage(wWhite, inOff, inOff);
+          waG.filter = "none";
+          waG.globalCompositeOperation = "destination-in";
+          waG.drawImage(cMaskWhite, 0, 0);
+
+          mCtx.save();
+          mCtx.globalAlpha = Math.min(1, 0.72 * wireK);
+          mCtx.drawImage(colInner, 0, 0);
+          mCtx.globalCompositeOperation = "overlay";
+          mCtx.globalAlpha = Math.min(1, 0.88 * wireK);
+          mCtx.drawImage(wfFolder, 0, 0);
+          mCtx.globalCompositeOperation = "lighter";
+          mCtx.globalAlpha = Math.min(1, 0.56 * wireK);
+          mCtx.drawImage(wfAdd, 0, 0);
+          mCtx.restore();
+        }
+
+        // 4. 底层水面波浪倒影 ("克隆合并文件夹 -> 上下翻转移到底部 -> 波浪: 波长244px, 振幅25px, 角度0° -> 不透明度40% + 渐隐擦除下半")
+        if (reflK > 0.01) {
+          const motifH = Math.max(24, maxY - minY + 1);
+          const reflMaxH = Math.round(motifH * 0.58);
+          const baseLocalY = (maxY - by0) + Math.round(4 * rs);
+          const srcReflData = mCtx.getImageData(0, 0, bw, bh).data;
+          const reflC = mkTempCanvas(w, h);
+          const rfCtx = reflC.getContext("2d");
+          const rfImg = rfCtx.createImageData(bw, Math.min(h - by0, baseLocalY + reflMaxH + 8));
+          const rd = rfImg.data;
+          const rfH = rfImg.height;
+          const waveLen = Math.max(24, 244 * rs);
+
+          for (let dy = 0; dy < reflMaxH; dy++) {
+            const dstY = baseLocalY + dy;
+            if (dstY < 0 || dstY >= rfH) continue;
+            const srcY = (maxY - by0) - Math.round(dy * 1.05);
+            if (srcY < 0 || srcY >= bh) continue;
+            const fade = Math.pow(Math.max(0, 1 - dy / reflMaxH), 1.55) * reflK;
+            if (fade < 0.005) continue;
+            // Sinusoidal horizontal wave (波长 244px, 振幅 25px, 角度 0°)
+            const waveShift = Math.sin((dy / waveLen) * Math.PI * 2 * 2.2) * waveAmpPx * Math.min(1, 0.25 + (dy / reflMaxH) * 0.95);
+            const dxInt = Math.round(waveShift);
+            const srcRow = srcY * bw;
+            const dstRow = dstY * bw;
+            for (let x = 0; x < bw; x++) {
+              const sx = x - dxInt;
+              if (sx < 0 || sx >= bw) continue;
+              const sp = (srcRow + sx) * 4;
+              const sa = srcReflData[sp + 3];
+              if (sa < 3) continue;
+              const dp = (dstRow + x) * 4;
+              rd[dp] = srcReflData[sp];
+              rd[dp + 1] = srcReflData[sp + 1];
+              rd[dp + 2] = srcReflData[sp + 2];
+              rd[dp + 3] = Math.round(sa * fade);
+            }
+          }
+          rfCtx.putImageData(rfImg, bx0, by0);
+          outCtx.drawImage(reflC, 0, 0);
+        }
+
+        drawDropShadow(outCtx, rpArr, { baseDist: 3.0, baseBlur: 5.0, defAlpha55: 0.22, maxAlpha: 0.80 });
+        outCtx.drawImage(masterCrop, bx0, by0);
+
+        cleanupTemps();
+        return outC;
+      }
+
+      // ==================== 玄墨凝露 (ink01_satin_dew · 宣纸浓淡墨韵 + 1.41自适应大小字凝露水滴 + 10px白缎面柔润包边) ====================
+      if (fx.version === "ink01_satin_dew") {
+        const inkArr = new Uint8Array(total);
+        let minX = w, minY = h, maxX = -1, maxY = -1;
+        for (let i = 0; i < total; i++) {
+          const v = state.disabledCavities.has(compMap[i]) ? 0 : H[i];
+          inkArr[i] = v;
+          if (v > 4) {
+            const x = i % w, y = (i / w) | 0;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+        if (maxX < minX) {
+          cleanupTemps();
+          return outC;
+        }
+
+        const curBgMode = state._renderingBgMode || state.bgMode;
+        const bgRef = (curBgMode === "original") ? bgCanvas : blurBgCanvas;
+        const isDeepMode = (fx.inkMode || "wash") === "deep";
+        const darkK = Math.max(0.2, Math.min(1.0, (fx.inkDarkness ?? 68) / 100));
+        const washK = Math.max(0, (fx.inkWashContrast ?? 100) / 100);
+        const satinK = Math.max(0, (fx.inkSatinAlpha ?? 100) / 100);
+        const heightK = Math.max(0.3, (fx.inkWaterHeight ?? 100) / 100);
+        const shineK = Math.max(0, (fx.inkSpecShine ?? 88) / 100);
+        const shK = Math.max(0, Math.min(1, (fx.inkShadowAlpha ?? 52) / 100));
+        const seed = (fx.inkSeed || 1) * 17.31;
+
+        const pad = Math.ceil(22 * rs);
+        const bx0 = Math.max(0, minX - pad), by0 = Math.max(0, minY - pad);
+        const bx1 = Math.min(w - 1, maxX + pad), by1 = Math.min(h - 1, maxY + pad);
+        const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
+
+        const cInkWhite = mkTempCanvas(bw, bh);
+        cInkWhite.getContext("2d").drawImage(mkAlpha(inkArr, 255, 255, 255), -bx0, -by0);
+
+        // 0. Crisp sumi-ink drop shadow ("阴影 5% + 微距悬浮墨影")
+        if (shK > 0.01) {
+          const shC = mkTempCanvas(bw, bh);
+          const sg = shC.getContext("2d");
+          const tintBlack = mkTempCanvas(bw, bh);
+          const tbg = tintBlack.getContext("2d");
+          tbg.drawImage(cInkWhite, 0, 0);
+          tbg.globalCompositeOperation = "source-in";
+          tbg.fillStyle = "#050608";
+          tbg.fillRect(0, 0, bw, bh);
+          sg.filter = `blur(${Math.max(1.4, 3.6 * rs).toFixed(1)}px)`;
+          sg.drawImage(tintBlack, 2.4 * rs, 3.0 * rs);
+          sg.filter = "none";
+          outCtx.save();
+          outCtx.globalAlpha = shK * (curBgMode === "transparent" ? 0.52 : 0.78);
+          outCtx.drawImage(shC, bx0, by0);
+          outCtx.restore();
+        }
+        drawOuterGlow(outCtx, inkArr);
+
+        const mkField = (rad) => {
+          const bc = mkTempCanvas(bw, bh);
+          const bg = bc.getContext("2d", { willReadFrequently: true });
+          if (rad > 0.15) bg.filter = `blur(${rad.toFixed(2)}px)`;
+          bg.drawImage(cInkWhite, 0, 0);
+          bg.filter = "none";
+          const d = bg.getImageData(0, 0, bw, bh).data;
+          const out = new Float32Array(bw * bh);
+          for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 3] / 255;
+          return out;
+        };
+
+        // Dual-scale 1.41 waterdrop fields: Small text/thin lines (5px, 柔和度5%) + Large calligraphy (15px, 柔和度5%) + Satin (10px radius / 10px distance)
+        const bSmall5 = mkField(Math.max(1.1, 2.2 * rs * heightK));
+        const bLarge15 = mkField(Math.max(2.6, 6.2 * rs * heightK));
+        const bSatin10 = mkField(Math.max(2.0, 4.8 * rs));
+
+        const bgCrop = mkTempCanvas(bw, bh);
+        const bgG = bgCrop.getContext("2d", { willReadFrequently: true });
+        if (curBgMode !== "transparent") {
+          bgG.drawImage(bgRef, -bx0, -by0, w, h);
+        } else {
+          bgG.fillStyle = "#2b2e34";
+          bgG.fillRect(0, 0, bw, bh);
+        }
+        const bgData = bgG.getImageData(0, 0, bw, bh).data;
+
+        let rawColData = null;
+        if (state._curInkRawColorC && fx.inkKeepRed !== false) {
+          const rcCrop = mkTempCanvas(bw, bh);
+          rcCrop.getContext("2d").drawImage(state._curInkRawColorC, -bx0, -by0);
+          rawColData = rcCrop.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, bw, bh).data;
+        }
+
+        const stepS = Math.max(1, Math.round(1.5 * rs));
+        const stepL = Math.max(1, Math.round(2.8 * rs));
+        const satOff = Math.max(1, Math.round(4.6 * rs)); // 10px satin distance split ±5px
+
+        // Top-left studio light (-135 deg) matching reference highlights
+        const lx = -0.707, ly = -0.707;
+        const sStep = (e0, e1, v) => {
+          const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
+          return t * t * (3 - 2 * t);
+        };
+
+        // Smooth multi-octave organic sumi-ink cloud function (creates natural 浓墨·苍灰·飞白 rice-paper wash!)
+        const inkCloudAt = (wx, wy) => {
+          const sc = 1 / Math.max(60, 210 * rs);
+          const u = wx * sc + seed, v = wy * sc - seed * 0.63;
+          const w1 = Math.sin(u * 1.35 + Math.cos(v * 1.15) * 1.4);
+          const w2 = Math.cos(v * 1.85 - Math.sin(u * 1.65) * 1.2);
+          const w3 = Math.sin((u + v) * 2.9 + Math.cos((u - v) * 2.4));
+          const fine = Math.sin(wx * sc * 7.5 + wy * sc * 6.2) * 0.12;
+          return Math.max(0, Math.min(1, 0.5 + 0.26 * w1 + 0.20 * w2 + 0.12 * w3 + fine));
+        };
+
+        const outCrop = mkTempCanvas(bw, bh);
+        const ocCtx = outCrop.getContext("2d");
+        const ocImg = ocCtx.createImageData(bw, bh);
+        const od = ocImg.data;
+
+        for (let y = 0; y < bh; y++) {
+          const wy = by0 + y;
+          const wRow = wy * w + bx0;
+          const bRow = y * bw;
+          const ymS = Math.max(0, y - stepS) * bw, ypS = Math.min(bh - 1, y + stepS) * bw;
+          const ymL = Math.max(0, y - stepL) * bw, ypL = Math.min(bh - 1, y + stepL) * bw;
+          const ySat1 = Math.max(0, y - satOff) * bw, ySat2 = Math.min(bh - 1, y + satOff) * bw;
+
+          for (let x = 0; x < bw; x++) {
+            const a = inkArr[wRow + x];
+            if (a < 2) continue;
+            const wx = bx0 + x;
+            const bi = bRow + x;
+            const p4 = bi * 4;
+
+            // Detect if source pixel is an original red/vermilion cinnabar seal dot!
+            let isRedSeal = 0, rr0 = 0.72, rg0 = 0.12, rb0 = 0.12;
+            if (rawColData && rawColData[p4 + 3] > 25) {
+              const cr = rawColData[p4], cg = rawColData[p4 + 1], cb = rawColData[p4 + 2];
+              const redness = (cr - Math.max(cg, cb)) / 255;
+              if (redness > 0.16) {
+                isRedSeal = Math.min(1, (redness - 0.16) / 0.22);
+                rr0 = Math.min(1, (cr / 255) * 1.08);
+                rg0 = (cg / 255) * 0.85;
+                rb0 = (cb / 255) * 0.85;
+              }
+            }
+
+            // Adaptive stroke thickness weight: thin strokes/small text use 5px waterdrop; thick calligraphy uses 15px waterdrop!
+            const thickT = sStep(0.32, 0.82, bLarge15[bi]);
+
+            // Surface normals (5px small-text bevel blended seamlessly with 15px large-character dome!)
+            const xmS = Math.max(0, x - stepS), xpS = Math.min(bw - 1, x + stepS);
+            const gxS = (bSmall5[bRow + xmS] - bSmall5[bRow + xpS]) * 2.5;
+            const gyS = (bSmall5[ymS + x] - bSmall5[ypS + x]) * 2.5;
+
+            const xmL = Math.max(0, x - stepL), xpL = Math.min(bw - 1, x + stepL);
+            const gxL = (bLarge15[bRow + xmL] - bLarge15[bRow + xpL]) * 2.8;
+            const gyL = (bLarge15[ymL + x] - bLarge15[ypL + x]) * 2.8;
+
+            const gx = gxS * (1 - thickT * 0.55) + gxL * (0.45 + thickT * 0.55);
+            const gy = gyS * (1 - thickT * 0.55) + gyL * (0.45 + thickT * 0.55);
+            const slope = Math.min(1, Math.hypot(gx, gy));
+            const ndotl = -(gx * lx + gy * ly);
+
+            // 1.41 IOR background refraction sample ("距离0%, 折射率1.41, 环境颜色200%")
+            const refShift = (4.5 + 9.5 * thickT) * rs;
+            const rx = Math.max(0, Math.min(bw - 1, Math.round(x - gx * refShift)));
+            const ry = Math.max(0, Math.min(bh - 1, Math.round(y - gy * refShift)));
+            const rp4 = (ry * bw + rx) * 4;
+            const bgR = bgData[rp4] / 255, bgGc = bgData[rp4 + 1] / 255, bgB = bgData[rp4 + 2] / 255;
+            const bgLum = 0.299 * bgR + 0.587 * bgGc + 0.114 * bgB;
+
+            // 1) Organic Sumi-Ink Wash Base (浓墨 #0B0D10 ↔ 苍灰 #6A7078 ↔ 宣白 #D8DDE4)
+            const cloud = inkCloudAt(wx, wy);
+            const modeBias = isDeepMode ? -0.18 : 0.0;
+            const washRaw = 0.5 + (cloud - 0.5) * (1.28 * washK) + modeBias - (darkK - 0.68) * 0.85;
+            const washLum = Math.max(0.035, Math.min(0.86, sStep(0.14, 0.86, washRaw) * 0.82 + 0.035));
+
+            // Subtle background translucency inside lighter ink-wash zones ("参考: 背景, 环境颜色 200%")
+            const bgTintAmt = (curBgMode !== "transparent") ? (0.12 + 0.22 * washLum) : 0;
+            let r = washLum * (1 - bgTintAmt) + (bgLum * 0.75 + bgR * 0.25) * bgTintAmt;
+            let g = washLum * (1 - bgTintAmt) + (bgLum * 0.75 + bgGc * 0.25) * bgTintAmt;
+            let b = (washLum * 1.015) * (1 - bgTintAmt) + (bgLum * 0.75 + bgB * 0.25) * bgTintAmt;
+
+            if (isRedSeal > 0.01) {
+              r = r * (1 - isRedSeal) + rr0 * isRedSeal;
+              g = g * (1 - isRedSeal) + rg0 * isRedSeal;
+              b = b * (1 - isRedSeal) + rb0 * isRedSeal;
+            }
+
+            // 2) White Satin Pass ("颜色: 白色, 不透明度 100%, 距离 10px, 半径 10px, 渐变 白→黑, 混合模式 正常")
+            // Where shifted blurred alphas differ along stroke curves & inner rims, silky white satin wraps the ink!
+            // Small seal characters ("小字部分 5px") automatically receive crisp rice-paper satin readability even on dark backgrounds!
+            if (satinK > 0.01) {
+              const xSat1 = Math.max(0, x - satOff), xSat2 = Math.min(bw - 1, x + satOff);
+              const sDiff = Math.abs(bSatin10[ySat1 + xSat1] - bSatin10[ySat2 + xSat2]);
+              const smallLift = (1 - thickT) * 0.24 * (1 - isRedSeal);
+              const deepInkHold = 1 - Math.max(0, (0.28 - washLum) / 0.28) * 0.54 * thickT * (1 - isRedSeal);
+              const satAmt = Math.min(0.90, (Math.pow(Math.min(1, sDiff * 1.35), 1.22) * 0.78 + smallLift) * satinK * deepInkHold);
+              r = r + (0.97 - r) * satAmt;
+              g = g + (0.97 - g) * satAmt;
+              b = b + (0.98 - b) * satAmt;
+            }
+
+            // 3) 1.41 High-IOR Liquid Meniscus Rim Darkening & Crisp White Specular Highlight ("折射率 1.41, 标注 80%, 高光尺寸 3%~5%, 阴影 5%")
+            const edgeCrease = Math.pow(slope, 2.4) * 0.34 * Math.max(0.2, 1 - Math.max(0, ndotl));
+            r *= (1 - edgeCrease);
+            g *= (1 - edgeCrease);
+            b *= (1 - edgeCrease);
+
+            if (shineK > 0.01) {
+              // Razor-crisp liquid mercury/dew highlight along top-left meniscus + opposite bottom-right internal reflection!
+              const specPow = 4.2 - thickT * 0.9; // 3% sharp on small text, 5% fuller on large calligraphy
+              const mainSpec = Math.pow(Math.max(0, ndotl), specPow) * 0.92;
+              const meniscusRim = sStep(0.38, 0.78, slope) * sStep(0.05, 0.48, ndotl) * 0.44;
+              const bounceRim = Math.pow(slope, 2.8) * Math.pow(Math.max(0, -ndotl), 3.0) * 0.42;
+              const hi = Math.min(0.98, (mainSpec + meniscusRim + bounceRim) * shineK);
+              r = r + (1 - r) * hi;
+              g = g + (1 - g) * hi;
+              b = b + (1 - b) * hi;
             }
 
             od[p4] = Math.max(0, Math.min(255, Math.round(r * 255)));
@@ -9659,7 +10466,18 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
               return renderLayerBlurOrGpu(rawC, layer.effectId, layer);
             }
             const maskC = renderSingleLayerToCanvas(layer, true);
-            const out = renderEffectForMask(maskC, layer.effectId);
+            let rawColC = null;
+            if (layer.effectId === "ink01_satin_dew" && state.fx.inkKeepRed !== false) {
+              rawColC = renderSingleLayerToCanvas(layer, false);
+              state._curInkRawColorC = rawColC;
+            }
+            let out;
+            try {
+              out = renderEffectForMask(maskC, layer.effectId);
+            } finally {
+              state._curInkRawColorC = null;
+              if (rawColC) freeCanvas(rawColC);
+            }
             freeCanvas(maskC);
             return out;
           });
@@ -13524,7 +14342,9 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       const isAcrylic = Boolean(presetRec && presetRec.traits && presetRec.traits.isAcrylic);
       const isIceJade = verId === "jade01_ice";
       const isEnamel = verId === "enamel01_cloisonne";
-      const isColorFill = verId === "colorfill" || verId === "ps01_satin_bevel" || isIceJade || isEnamel;
+      const isRipple = verId === "ripple01_crystal";
+      const isInkDew = verId === "ink01_satin_dew";
+      const isColorFill = verId === "colorfill" || verId === "ps01_satin_bevel" || isIceJade || isEnamel || isRipple;
       const isPsSatinBevel = verId === "ps01_satin_bevel";
       const isGradient = verId === "gradient";
       const isClearGem = verId === "g00_clear_gem";
@@ -13535,14 +14355,14 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         if (el) el.style.display = vis ? "" : "none";
       };
 
-      show("cardPalettePreset", !hideAllFillAndCore && !isColorFill && !isGradient && !isClearGem);
-      show("cardMultiColorWorkbench", !hideAllFillAndCore && !isGradient && !isClearGem);
+      show("cardPalettePreset", !hideAllFillAndCore && !isColorFill && !isInkDew && !isGradient && !isClearGem);
+      show("cardMultiColorWorkbench", !hideAllFillAndCore && !isInkDew && !isGradient && !isClearGem);
       show("cardCard2Core", !hideAllFillAndCore);
-      show("card2ColorGroup", !hideAllFillAndCore && !isColorFill && !isGradient && !isClearGem);
+      show("card2ColorGroup", !hideAllFillAndCore && !isColorFill && !isInkDew && !isGradient && !isClearGem);
       show("blurRField", !hideAllFillAndCore && !isColorFill && !isGradient);
-      show("auxTexGroup", !hideAllFillAndCore && !isColorFill && !isGradient && !isClearGem);
+      show("auxTexGroup", !hideAllFillAndCore && !isColorFill && !isInkDew && !isGradient && !isClearGem);
       show("cardBevelGlowShadow", true);
-      show("bevelControlsGroup", !isGpu && !isLayerBlur && !isIceJade && !isEnamel && (!isFsCat || Boolean(presetRec && presetRec.traits && presetRec.traits.fsEmboss)));
+      show("bevelControlsGroup", !isGpu && !isLayerBlur && !isIceJade && !isEnamel && !isRipple && !isInkDew && (!isFsCat || Boolean(presetRec && presetRec.traits && presetRec.traits.fsEmboss)));
 
       // Sync all effect-specific extra panels so switching layers or effects NEVER leaves a stale color box!
       const isFsEditable = Boolean(FS_PRESET_DEFAULTS[verId]);
@@ -13560,6 +14380,8 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       setFlex("psSatinBevelExtraBox", isPsSatinBevel);
       setFlex("iceJadeExtraBox", isIceJade);
       setFlex("enamelExtraBox", isEnamel);
+      setFlex("rippleExtraBox", isRipple);
+      setFlex("inkDewExtraBox", isInkDew);
       setFlex("popularAnimeExtraBox", isPopularAnime);
       setFlex("trialCardExtraBox", isTrialCard);
       setFlex("animeMistExtraBox", isAnimeMist);
@@ -13568,6 +14390,8 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       if (isPsSatinBevel && typeof syncPsSatinBevelUI === "function") syncPsSatinBevelUI();
       if (isIceJade && typeof syncIceJadeUI === "function") syncIceJadeUI();
       if (isEnamel && typeof syncEnamelUI === "function") syncEnamelUI();
+      if (isRipple && typeof syncRippleUI === "function") syncRippleUI();
+      if (isInkDew && typeof syncInkDewUI === "function") syncInkDewUI();
       if (isPopularAnime && typeof syncPopularAnimeUI === "function") syncPopularAnimeUI();
       if (isTrialCard && typeof syncTrialCardUI === "function") syncTrialCardUI();
       if (isAnimeMist && typeof syncAnimeMistUI === "function") syncAnimeMistUI();
@@ -13582,7 +14406,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
     }
 
     function syncMultiVsSingleColorUI() {
-      const isMulti = Boolean(state.fx.multiColorEnable || state.fx.version === "colorfill" || state.fx.version === "ps01_satin_bevel" || state.fx.version === "jade01_ice" || state.fx.version === "enamel01_cloisonne");
+      const isMulti = Boolean(state.fx.multiColorEnable || state.fx.version === "colorfill" || state.fx.version === "ps01_satin_bevel" || state.fx.version === "jade01_ice" || state.fx.version === "enamel01_cloisonne" || state.fx.version === "ripple01_crystal");
       const sixBody = document.getElementById("sixColorInnerBody");
       const singleRow = document.getElementById("singleColorCard1Row");
       if (sixBody) sixBody.style.display = isMulti ? "flex" : "none";
@@ -13592,7 +14416,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
     function selectEffectVersion(verId, labelText) {
       pushFxUndo("切换效果");
       state.fx.version = verId;
-      if (verId === "colorfill" || verId === "ps01_satin_bevel" || verId === "jade01_ice" || verId === "enamel01_cloisonne") {
+      if (verId === "colorfill" || verId === "ps01_satin_bevel" || verId === "jade01_ice" || verId === "enamel01_cloisonne" || verId === "ripple01_crystal") {
         state.fx.multiColorEnable = true;
         const chkMc = document.getElementById("chkMultiColorEnable");
         if (chkMc) chkMc.checked = true;
@@ -13619,6 +14443,15 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
           if (enPal) {
             state.fx.sixPaletteId = enPal.id;
             state.fx.sixColors = [...enPal.colors];
+            renderSixPalettesUI();
+            renderActiveSixSwatchesUI();
+          }
+        }
+        if (verId === "ripple01_crystal" && (!state.fx.sixPaletteId || state.fx.sixPaletteId === "pal_tea" || state.fx.sixPaletteId.startsWith("pal_jade_"))) {
+          const rpPal = SIX_COLOR_PALETTES.find(p => p.id === "pal_ripple_lime");
+          if (rpPal) {
+            state.fx.sixPaletteId = rpPal.id;
+            state.fx.sixColors = [...rpPal.colors];
             renderSixPalettesUI();
             renderActiveSixSwatchesUI();
           }
@@ -13655,6 +14488,10 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       if (jadeBoxEl) jadeBoxEl.style.display = verId === "jade01_ice" ? "flex" : "none";
       const enamelBoxEl = document.getElementById("enamelExtraBox");
       if (enamelBoxEl) enamelBoxEl.style.display = verId === "enamel01_cloisonne" ? "flex" : "none";
+      const rippleBoxEl = document.getElementById("rippleExtraBox");
+      if (rippleBoxEl) rippleBoxEl.style.display = verId === "ripple01_crystal" ? "flex" : "none";
+      const inkBoxEl = document.getElementById("inkDewExtraBox");
+      if (inkBoxEl) inkBoxEl.style.display = verId === "ink01_satin_dew" ? "flex" : "none";
       const isPopularSel = verId === "a06_popular";
       const popBoxEl = document.getElementById("popularAnimeExtraBox");
       if (popBoxEl) popBoxEl.style.display = isPopularSel ? "flex" : "none";
@@ -13677,11 +14514,11 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
 
     // 按画风与适用场景精确分类映射：
     const EFFECT_STYLE_CAT_MAP = {
-      // 古风/稿风（7款）
-      ps01_satin_bevel: "古风/稿风", m01_silver_gloss: "古风/稿风", m03_mirror_silver: "古风/稿风",
+      // 古风/稿风（8款）
+      ps01_satin_bevel: "古风/稿风", ripple01_crystal: "古风/稿风", m01_silver_gloss: "古风/稿风", m03_mirror_silver: "古风/稿风",
       m02_heavy_silver: "古风/稿风", colorfill: "古风/稿风", g13_prism_gem_fine: "古风/稿风", g00_clear_gem: "古风/稿风",
-      // 古风（14款）
-      jade01_ice: "古风", enamel01_cloisonne: "古风", gradient: "古风", g01_glass_relief: "古风", g02_water_wire: "古风",
+      // 古风（15款）
+      jade01_ice: "古风", enamel01_cloisonne: "古风", ink01_satin_dew: "古风", gradient: "古风", g01_glass_relief: "古风", g02_water_wire: "古风",
       t01_woven_emboss: "古风", g04_jade_inner_glow: "古风", g05_fine_clear_relief: "古风",
       m12_duotone_wire_relief: "古风", m13_solid_wire_relief: "古风", m14_silk_wire_metal: "古风",
       g14_ivory_jade_glow: "古风", g03_ice_fine_refract: "古风", l05_soft_relief_halo: "古风",
@@ -16058,6 +16895,165 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
     bindEnamelSlider("rngEnamelChroma", "enamelChroma");
     bindEnamelSlider("rngEnamelShadow", "enamelShadowAlpha");
 
+    // ==================== 澄波叠影 (ripple01_crystal) 专属参数绑定 ====================
+    function syncRippleUI() {
+      const fx = state.fx;
+      document.querySelectorAll("#rippleQuickPalRow .ripple-pal-btn").forEach((b) => {
+        const active = b.dataset.palid === fx.sixPaletteId;
+        b.style.borderColor = active ? "rgba(150,228,255,0.88)" : "";
+        b.style.background = active ? "rgba(150,228,255,0.18)" : "";
+      });
+      const chkCav = document.getElementById("chkRippleFillCavity");
+      if (chkCav) chkCav.checked = Boolean(fx.rippleFillCavity);
+      const setR = (rId, vId, val, suf) => {
+        const r = document.getElementById(rId), v = document.getElementById(vId);
+        if (r) r.value = val;
+        if (v) v.textContent = `${val}${suf}`;
+      };
+      setR("rngRippleOuter", "valRippleOuter", fx.rippleOuterAlpha ?? 100, "%");
+      setR("rngRippleTex", "valRippleTex", fx.rippleTexAlpha ?? 95, "%");
+      setR("rngRippleWire", "valRippleWire", fx.rippleWireAlpha ?? 100, "%");
+      setR("rngRippleReflect", "valRippleReflect", fx.rippleReflectAlpha ?? 44, "%");
+      setR("rngRippleWave", "valRippleWave", fx.rippleWaveAmp ?? 25, " px");
+      setR("rngRippleSun", "valRippleSun", fx.rippleSunGlow ?? 32, "%");
+    }
+
+    document.querySelectorAll("#rippleQuickPalRow .ripple-pal-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const pid = btn.dataset.palid;
+        const palObj = SIX_COLOR_PALETTES.find(p => p.id === pid);
+        if (!palObj) return;
+        pushFxUndo("切换澄波叠影配色");
+        state.fx.sixPaletteId = palObj.id;
+        state.fx.sixColors = [...palObj.colors];
+        state.fx.multiColorEnable = true;
+        const chkMc = document.getElementById("chkMultiColorEnable");
+        if (chkMc) chkMc.checked = true;
+        syncMultiVsSingleColorUI();
+        renderSixPalettesUI();
+        renderActiveSixSwatchesUI();
+        syncRippleUI();
+        scheduleRender(0);
+        showToast(`已套用澄波水色：${palObj.name}（${palObj.tag}）`);
+      };
+    });
+
+    const btnRippleShuf = document.getElementById("btnRippleShuffleSeed");
+    if (btnRippleShuf) {
+      btnRippleShuf.onclick = () => {
+        pushFxUndo("切换澄波水色排布");
+        state.fx.fillSeed = ((state.fx.fillSeed || 1) % 97) + 1;
+        state.fx.multiColorEnable = true;
+        scheduleRender(0);
+        showToast(`已切换水色晕染序列 #${state.fx.fillSeed}`);
+      };
+    }
+
+    const chkRippleCavEl = document.getElementById("chkRippleFillCavity");
+    if (chkRippleCavEl) {
+      chkRippleCavEl.onchange = (e) => {
+        pushFxUndo("开关澄波孔洞填实");
+        state.fx.rippleFillCavity = Boolean(e.target.checked);
+        if (state.fx.rippleFillCavity) {
+          state.fx.cavityEnable = true;
+          const c = document.getElementById("chkCavityEnable");
+          if (c) c.checked = true;
+        }
+        syncRippleUI();
+        scheduleRender(0);
+      };
+    }
+
+    const bindRippleSlider = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.onpointerdown = () => pushFxUndo("调节澄波叠影参数");
+      const handler = (e) => {
+        state.fx[key] = parseInt(e.target.value, 10);
+        syncRippleUI();
+        scheduleRender(25);
+      };
+      el.oninput = handler;
+      el.onchange = handler;
+    };
+    bindRippleSlider("rngRippleOuter", "rippleOuterAlpha");
+    bindRippleSlider("rngRippleTex", "rippleTexAlpha");
+    bindRippleSlider("rngRippleWire", "rippleWireAlpha");
+    bindRippleSlider("rngRippleReflect", "rippleReflectAlpha");
+    bindRippleSlider("rngRippleWave", "rippleWaveAmp");
+    bindRippleSlider("rngRippleSun", "rippleSunGlow");
+
+    // ==================== 玄墨凝露 (ink01_satin_dew) 专属参数绑定 ====================
+    function syncInkDewUI() {
+      const fx = state.fx;
+      const curMode = fx.inkMode || "wash";
+      document.querySelectorAll("#inkModeSeg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.inkmode === curMode);
+      });
+      const chkRed = document.getElementById("chkInkKeepRed");
+      if (chkRed) chkRed.checked = fx.inkKeepRed !== false;
+      const setR = (rId, vId, val, suf) => {
+        const r = document.getElementById(rId), v = document.getElementById(vId);
+        if (r) r.value = val;
+        if (v) v.textContent = `${val}${suf}`;
+      };
+      setR("rngInkDark", "valInkDark", fx.inkDarkness ?? 68, "%");
+      setR("rngInkWash", "valInkWash", fx.inkWashContrast ?? 100, "%");
+      setR("rngInkSatin", "valInkSatin", fx.inkSatinAlpha ?? 100, "%");
+      setR("rngInkHeight", "valInkHeight", fx.inkWaterHeight ?? 100, "%");
+      setR("rngInkShine", "valInkShine", fx.inkSpecShine ?? 88, "%");
+      setR("rngInkShadow", "valInkShadow", fx.inkShadowAlpha ?? 52, "%");
+    }
+
+    document.querySelectorAll("#inkModeSeg .seg-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const m = btn.dataset.inkmode || "wash";
+        pushFxUndo("切换玄墨凝露模式");
+        state.fx.inkMode = m;
+        syncInkDewUI();
+        scheduleRender(0);
+      };
+    });
+
+    const btnInkShuf = document.getElementById("btnInkShuffleSeed");
+    if (btnInkShuf) {
+      btnInkShuf.onclick = () => {
+        pushFxUndo("变换宣纸墨韵");
+        state.fx.inkSeed = ((state.fx.inkSeed || 1) % 89) + 1;
+        scheduleRender(0);
+        showToast(`已切换宣墨晕染云纹 #${state.fx.inkSeed}`);
+      };
+    }
+
+    const chkInkRedEl = document.getElementById("chkInkKeepRed");
+    if (chkInkRedEl) {
+      chkInkRedEl.onchange = (e) => {
+        pushFxUndo("开关保留原图红印");
+        state.fx.inkKeepRed = Boolean(e.target.checked);
+        syncInkDewUI();
+        scheduleRender(0);
+      };
+    }
+
+    const bindInkSlider = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.onpointerdown = () => pushFxUndo("调节玄墨凝露参数");
+      const handler = (e) => {
+        state.fx[key] = parseInt(e.target.value, 10);
+        syncInkDewUI();
+        scheduleRender(25);
+      };
+      el.oninput = handler;
+      el.onchange = handler;
+    };
+    bindInkSlider("rngInkDark", "inkDarkness");
+    bindInkSlider("rngInkWash", "inkWashContrast");
+    bindInkSlider("rngInkSatin", "inkSatinAlpha");
+    bindInkSlider("rngInkHeight", "inkWaterHeight");
+    bindInkSlider("rngInkShine", "inkSpecShine");
+    bindInkSlider("rngInkShadow", "inkShadowAlpha");
+
     // ==================== 流行效果 (a06_popular) 黑芯原版 + 白芯A/B 参数绑定 ====================
     const POP_PRESET_CONFIGS = {
       main:   { popPreset: "main",   popWhiteGuard: false, popCoreHex: "#000000", popInnerHex: "#ffffff", popInnerW: 6,   popOuterHex: "#6c6c6c", popOuterW: 12,  popOuterAlpha: 100, popSealHex: "#6c6c6c", popSealW: 12,  popSealAlpha: 0,   popShHex: "#000000", popShDx: 3, popShDy: 5, popShAlpha: 100 },
@@ -17509,8 +18505,13 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         <button class="guide-close" id="btnUpdateNoticeClose" aria-label="关闭">✕</button>
       </div>
       <div class="guide-body" style="gap:10px;font-size:12.6px;line-height:1.62;overflow-y:auto;padding-right:4px;">
-        <div style="padding:9px 11px;border-radius:8px;background:rgba(82,199,160,0.10);border:1px solid rgba(82,199,160,0.34);">
-          <div style="font-weight:700;color:#96eed0;margin-bottom:4px;font-size:13px;">📅 11月28日 更新（最新）</div>
+        <div style="padding:9px 11px;border-radius:8px;background:rgba(82,199,160,0.12);border:1px solid rgba(82,199,160,0.38);">
+          <div style="font-weight:700;color:#96eed0;margin-bottom:4px;font-size:13px;">📅 11月29日 更新（最新）</div>
+          <div>• 古风·稿风 / 填色分类新增<b>「澄波叠影」</b>：完整还原双层外水廓（外描19 + 外描9双水滴）、上清透下菱纹双水滴折射、四向内描亮掐丝、244px 波长水面波浪倒影与暖金透光晕，并附<b>「青柠澄波」「晴澜樱雪」</b>新水色方案</div>
+          <div>• 古风分类新增<b>「玄墨凝露」</b>：宣纸浓淡飞白水墨晕染 + 1.41 高折射自适应大小字凝露水滴 + 10px 白缎面柔润包边，支持浓淡宣墨 / 苍劲焦墨切换并自动保留原图朱砂红印</div>
+        </div>
+        <div style="padding:9px 11px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+          <div style="font-weight:700;color:#b8eed8;margin-bottom:4px;font-size:13px;">📅 11月28日 更新</div>
           <div>• 古风 / 填色分类新增<b>「掐丝珐琅」</b>（外圈亮瓷细掐丝 + 内缩双脊深槽压纹 + 饱满烤漆亮釉与斜向冷银刀锋反光，支持亮瓷细掐丝 / 纯雕无外丝切换）</div>
           <div>• 水印填色区新增<b>「绯樱檀翠」「翠茗流金」「豆青桃琥」「霁色青瓷」</b> 4 套 6 色方案，支持一键分色轮换</div>
           <div>• 图层列表下方恢复一键<b>「🖼️ 设为底图」</b>快捷按钮；修复<b>「HSL调色」</b>在画布底图与新导入图层上拉动亮度 / 明度不生效的问题，变暗提亮实时响应</div>
@@ -17538,7 +18539,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
   <script>
     (function () {
       var uMask = document.getElementById("updateNoticeMask");
-      var U_KEY = "effectStudio_updateSeen_20261128_v5";
+      var U_KEY = "effectStudio_updateSeen_20261129_v1";
       var uSeen = false;
       try { uSeen = !!localStorage.getItem(U_KEY); } catch (e) {}
       function closeUpdateNotice() {
