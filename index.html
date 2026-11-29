@@ -2113,68 +2113,65 @@
 
           <div id="frostMeltExtraBox" style="display:none;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
             <div class="row-between">
-              <span class="card-sub" style="color:#d6e9ff;font-weight:600;">霜窗融雪 · 碎冰融水与雨窗参数</span>
+              <span class="card-sub" style="color:#d6ecff;font-weight:600;">冰透凝霜 · 双层冰封折光参数</span>
               <div class="row" style="gap:6px;">
-                <label class="switch" style="font-size:10.5px;color:#b8e2ff;" title="开启后在画布窗面叠加真实折射垂落雨滴、细水痕与微雾纱窗质感；关闭则仅保留纯水印碎冰融水效果">
-                  <input type="checkbox" id="chkFrostRainEnable" checked /> 🌧️ 雨窗挂珠
+                <label class="switch" style="font-size:10.5px;color:#e2edff;" title="在透明冰层内部自然浮现柔和五瓣冰花折光影">
+                  <input type="checkbox" id="chkFrostBlossom" checked /> ❄️ 冰花暗纹
                 </label>
-                <label class="switch" style="font-size:10.5px;color:#e2edff;" title="在宽笔画碎冰内部自然浮现柔和五瓣冰霜雪花暗纹">
-                  <input type="checkbox" id="chkFrostBlossom" checked /> ❄️ 霜花暗纹
-                </label>
-                <button type="button" class="btn btn-sm" id="btnFrostShuffleSeed" style="padding:1px 6px;font-size:10px;" title="随机变换积雪晕染、霜花位置与雨珠排布">🎲 换冰纹</button>
+                <button type="button" class="btn btn-sm" id="btnFrostShuffleSeed" style="padding:1px 6px;font-size:10px;" title="随机变换冰裂晶面、蓝沁深浅与凝霜分布">🎲 换冰纹</button>
               </div>
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:5px;padding:6px 8px;background:rgba(140,185,255,0.07);border:1px solid rgba(140,185,255,0.24);border-radius:7px;">
-              <span style="font-size:10.5px;color:#d9ecff;font-weight:600;">🧊 融雪冰色方案（点击一键切换冷暖冰调）</span>
+            <div style="display:flex;flex-direction:column;gap:5px;padding:6px 8px;background:rgba(130,185,255,0.07);border:1px solid rgba(130,185,255,0.24);border-radius:7px;">
+              <span style="font-size:10.5px;color:#d9ecff;font-weight:600;">🧊 冰透色系切换（高透底光学冰沁染色）</span>
               <div id="frostSchemeSeg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;">
-                <button type="button" class="seg-btn active" data-fscheme="glacier" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="初雪亮白 → 雾冰浅蓝 → 霁色深钴蓝（原版冷调融冰）">
-                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#fcfdff,#7e9fe0,#36569c);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>冰川霁蓝
+                <button type="button" class="seg-btn active" data-fscheme="glacier" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="清透冰晶白 → 冰川晴蓝 → 霁色蓝宝石折光（原版冷调透冰）">
+                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ffffff,#7aa8f2,#2c56b0);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>冰川霁蓝
                 </button>
-                <button type="button" class="seg-btn" data-fscheme="violet" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="霜雪亮白 → 雾紫冰晶 → 暮色深紫蓝">
-                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#fdfbff,#a892e2,#4f3b96);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>雾紫冰晶
+                <button type="button" class="seg-btn" data-fscheme="violet" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="清透紫晶 → 雾紫冰棱 → 暮色深紫蓝透光">
+                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ffffff,#a88ef0,#4b35a0);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>雾紫冰晶
                 </button>
-                <button type="button" class="seg-btn" data-fscheme="mint" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="晴雪净白 → 薄荷冰萃 → 寒潭青碧">
-                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#fafffe,#74c8be,#286e74);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>薄荷碎冰
+                <button type="button" class="seg-btn" data-fscheme="mint" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="清透晴雪 → 薄荷冰萃 → 寒潭青碧透光">
+                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ffffff,#6ad2c6,#206e78);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>薄荷碎冰
                 </button>
-                <button type="button" class="seg-btn" data-fscheme="sakura" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="初雪柔白 → 樱粉冰沙 → 冻莓深粉紫">
-                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#fffbfd,#e89cb8,#8a426b);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>樱雪冰沙
+                <button type="button" class="seg-btn" data-fscheme="sakura" style="padding:5px 3px;font-size:10.5px;display:flex;align-items:center;justify-content:center;gap:4px;" title="清透初雪 → 樱粉冰晶 → 冻莓瑰粉透光">
+                  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ffffff,#ee96b8,#8c3868);display:inline-block;border:1px solid rgba(255,255,255,0.6);"></span>樱雪冰晶
                 </button>
               </div>
             </div>
 
             <div class="grid-3" style="gap:6px;">
               <div class="field">
-                <div class="field-head"><span>碎冰颗粒感</span><span class="field-val" id="valFrostGrain">100%</span></div>
-                <input type="range" id="rngFrostGrain" min="0" max="150" step="1" value="100" />
+                <div class="field-head"><span>冰块通透度</span><span class="field-val" id="valFrostClear">100%</span></div>
+                <input type="range" id="rngFrostClear" min="30" max="150" step="1" value="100" />
               </div>
               <div class="field">
-                <div class="field-head"><span>融冰晕染度</span><span class="field-val" id="valFrostMelt">100%</span></div>
+                <div class="field-head"><span>外层冰壳厚</span><span class="field-val" id="valFrostRim">100%</span></div>
+                <input type="range" id="rngFrostRim" min="20" max="150" step="1" value="100" />
+              </div>
+              <div class="field">
+                <div class="field-head"><span>冰裂折光纹</span><span class="field-val" id="valFrostGrain">100%</span></div>
+                <input type="range" id="rngFrostGrain" min="0" max="150" step="1" value="100" />
+              </div>
+            </div>
+
+            <div class="grid-3" style="gap:6px;">
+              <div class="field">
+                <div class="field-head"><span>冰蓝沁色度</span><span class="field-val" id="valFrostMelt">100%</span></div>
                 <input type="range" id="rngFrostMelt" min="20" max="150" step="1" value="100" />
               </div>
               <div class="field">
-                <div class="field-head"><span>液态融水边</span><span class="field-val" id="valFrostRim">100%</span></div>
-                <input type="range" id="rngFrostRim" min="20" max="150" step="1" value="100" />
-              </div>
-            </div>
-
-            <div class="grid-3" style="gap:6px;">
-              <div class="field">
-                <div class="field-head"><span>边缘霜绒感</span><span class="field-val" id="valFrostFuzz">85%</span></div>
-                <input type="range" id="rngFrostFuzz" min="0" max="150" step="1" value="85" />
+                <div class="field-head"><span>局部凝霜感</span><span class="field-val" id="valFrostFuzz">55%</span></div>
+                <input type="range" id="rngFrostFuzz" min="0" max="140" step="1" value="55" />
               </div>
               <div class="field">
-                <div class="field-head"><span>雨窗挂珠度</span><span class="field-val" id="valFrostRain">82%</span></div>
-                <input type="range" id="rngFrostRain" min="0" max="150" step="1" value="82" />
-              </div>
-              <div class="field">
-                <div class="field-head"><span>窗面冷雾感</span><span class="field-val" id="valFrostMist">20%</span></div>
-                <input type="range" id="rngFrostMist" min="0" max="80" step="1" value="20" />
+                <div class="field-head"><span>玻璃高光棱</span><span class="field-val" id="valFrostShine">105%</span></div>
+                <input type="range" id="rngFrostShine" min="20" max="150" step="1" value="105" />
               </div>
             </div>
 
             <div style="font-size:10.5px;color:#cce4ff;line-height:1.42;padding:5px 8px;background:rgba(130,180,248,0.08);border:1px solid rgba(130,180,248,0.22);border-radius:7px;">
-              💡 还原「绵雪碎冰结晶颗粒 + 积雪亮白至深冰蓝半融晕染 + 1.38清透液态融水弯月高光膜 + 雾面纱窗垂落雨珠」，细小印章自动收窄水膜不糊字。
+              💡 采用「外扩圆润透明冰壳 + 内层笔画立体冰封浮雕 + 双尺度真实碎冰晶面折射」，底图色彩自然穿透冰块折射显色，通透清冽不发闷。
             </div>
           </div>
 
@@ -3195,7 +3192,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       { id: "enamel01_cloisonne", label: "掐丝珐琅", name: "双脊内雕亮釉珐琅", cat: "填色" },
       { id: "ripple01_crystal", label: "澄波叠影", name: "四重水滴双廓波浪倒影", cat: "填色" },
       { id: "ink01_satin_dew", label: "玄墨凝露", name: "宣墨浓淡绸缎凝露水滴", cat: "古风" },
-      { id: "frost01_melt_snow", label: "霜窗融雪", name: "碎冰霜花液态融水雨窗", cat: "古风" },
+      { id: "frost01_melt_snow", label: "冰透凝霜", name: "双层水滴冰封折光碎冰", cat: "古风" },
       { id: "m01_silver_gloss", label: "M01 亮面镀银", cat: "填色" },
       { id: "colorfill", label: "填色掐丝", cat: "填色" },
       { id: "gradient", label: "渐变掐丝", cat: "填色" },
@@ -3343,7 +3340,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         }
         g.putImageData(im, 0, 0);
         _cachedJadeCrackTile = c;
-        if (typeof state !== "undefined" && state.fx && state.fx.version === "jade01_ice" && typeof scheduleRender === "function") {
+        if (typeof state !== "undefined" && state.fx && (state.fx.version === "jade01_ice" || state.fx.version === "frost01_melt_snow") && typeof scheduleRender === "function") {
           scheduleRender(15);
         }
       };
@@ -3414,163 +3411,46 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
 
     const FROST_MELT_SCHEMES = {
       glacier: {
-        snow: [252, 254, 255], pale: [204, 226, 252], mid: [112, 152, 226], deep: [44, 82, 168], stain: [28, 56, 132],
-        shadow: "#1e2c50", mistTop: [190, 176, 196], mistMid: [150, 154, 190], mistBot: [106, 132, 188]
+        snow: [252, 254, 255],
+        pale: [212, 232, 255],
+        mid:  [104, 154, 240],
+        deep: [38, 78, 188],
+        backTint: [0.86, 0.94, 1.00],
+        envTop: [222, 236, 255],
+        envBot: [144, 178, 236],
+        shadow: "#233868"
       },
       violet: {
-        snow: [253, 251, 255], pale: [224, 210, 252], mid: [152, 126, 226], deep: [74, 50, 162], stain: [52, 32, 128],
-        shadow: "#271d4a", mistTop: [196, 174, 204], mistMid: [162, 148, 196], mistBot: [124, 116, 182]
+        snow: [253, 251, 255],
+        pale: [228, 214, 255],
+        mid:  [154, 126, 240],
+        deep: [74, 46, 182],
+        backTint: [0.94, 0.89, 1.00],
+        envTop: [232, 222, 255],
+        envBot: [166, 148, 232],
+        shadow: "#2e205e"
       },
       mint: {
-        snow: [250, 255, 254], pale: [196, 242, 234], mid: [92, 192, 184], deep: [30, 108, 118], stain: [18, 78, 90],
-        shadow: "#16353b", mistTop: [176, 192, 194], mistMid: [140, 172, 178], mistBot: [98, 144, 156]
+        snow: [250, 255, 254],
+        pale: [202, 246, 239],
+        mid:  [84, 202, 194],
+        deep: [24, 112, 126],
+        backTint: [0.85, 1.00, 0.98],
+        envTop: [214, 248, 242],
+        envBot: [128, 200, 196],
+        shadow: "#163e48"
       },
       sakura: {
-        snow: [255, 251, 253], pale: [250, 214, 232], mid: [222, 134, 174], deep: [138, 56, 104], stain: [104, 38, 78],
-        shadow: "#3e1d34", mistTop: [208, 180, 194], mistMid: [182, 152, 176], mistBot: [146, 124, 162]
+        snow: [255, 251, 253],
+        pale: [252, 218, 235],
+        mid:  [232, 134, 178],
+        deep: [146, 50, 106],
+        backTint: [1.00, 0.89, 0.95],
+        envTop: [254, 228, 240],
+        envBot: [218, 156, 190],
+        shadow: "#4a1e3a"
       }
     };
-
-    let _cachedFrostRainTile = null;
-    let _cachedFrostRainKey = "";
-    function getFrostRainWindowTile(seedNum, densityPct, rs) {
-      const s = (seedNum | 0) || 1;
-      const dBucket = Math.round(Math.max(0, Math.min(150, densityPct)) / 5) * 5;
-      const rBucket = Math.max(0.6, Math.min(2.4, Math.round(rs * 8) / 8));
-      const key = `${s}_${dBucket}_${rBucket}`;
-      if (_cachedFrostRainTile && _cachedFrostRainKey === key) return _cachedFrostRainTile;
-
-      const TW = Math.max(280, Math.round(380 * rBucket));
-      const TH = Math.max(360, Math.round(500 * rBucket));
-      const len = TW * TH;
-      const dxArr = new Int8Array(len);
-      const dyArr = new Int8Array(len);
-      const specArr = new Uint8Array(len);
-      const shadeArr = new Uint8Array(len);
-      const alphaArr = new Uint8Array(len);
-
-      let rng = ((Math.imul(s, 747796405) + 2891336453) >>> 0) || 13579;
-      const rand = () => {
-        rng = (rng + 0x6D2B79F5) | 0;
-        let t = Math.imul(rng ^ (rng >>> 15), 1 | rng);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-
-      const dens = dBucket / 82;
-      const nLarge = Math.round(22 * dens);
-      const nMed = Math.round(62 * dens);
-      const nMicro = Math.round(145 * dens);
-
-      // Authentic hollow-meniscus window raindrop: translucent body + delicate dark shadow contour + thin crescent highlight arc!
-      const stampDrop = (cx, cy, rx, ry, trailLen, strength, tiltX) => {
-        const irx = Math.ceil(rx + Math.abs(tiltX) + 3);
-        const iryTop = Math.ceil(ry + trailLen + 2);
-        const iryBot = Math.ceil(ry + 2.5 * rBucket);
-
-        for (let oy = -iryTop; oy <= iryBot; oy++) {
-          const py = ((Math.round(cy) + oy) % TH + TH) % TH;
-          const rowOff = py * TW;
-
-          // Tapered vertical wet trail above sliding teardrops
-          if (oy < -ry * 0.72 && trailLen > 1.5) {
-            const tProg = 1 - Math.min(1, (-oy - ry * 0.72) / trailLen);
-            if (tProg <= 0) continue;
-            const halfW = Math.max(0.7, rx * (0.12 + 0.22 * tProg * tProg));
-            const wob = Math.sin(oy * 0.16 + cx * 0.19) * (0.9 * rBucket * (1 - tProg * 0.6)) + tiltX * (1 - tProg);
-            const iHalf = Math.ceil(halfW + Math.abs(wob) + 1.5);
-            for (let ox = -iHalf; ox <= iHalf; ox++) {
-              const u = (ox - wob) / halfW;
-              if (Math.abs(u) > 1) continue;
-              const px = ((Math.round(cx) + ox) % TW + TW) % TW;
-              const idx = rowOff + px;
-              const edgeRing = Math.abs(u);
-              const aVal = Math.round(92 * tProg * (1 - edgeRing * 0.4) * strength);
-              if (aVal <= alphaArr[idx]) continue;
-              alphaArr[idx] = aVal;
-              dxArr[idx] = Math.max(-32, Math.min(32, Math.round(-u * 2.8 * rBucket)));
-              dyArr[idx] = 0;
-              // Delicate bright right-edge hairline + subtle dark left-edge hairline (hollow wet streak!)
-              specArr[idx] = u > 0.25 ? Math.round((u - 0.25) * 95 * tProg * strength) : 0;
-              shadeArr[idx] = u < -0.25 ? Math.round((-u - 0.25) * 65 * tProg * strength) : 0;
-            }
-            continue;
-          }
-
-          if (oy > ry) continue;
-
-          // Organic teardrop contour (narrower pointed top, fuller rounded bottom belly + slight organic asymmetry)
-          const v = oy / ry;
-          const tearProfile = v < 0
-            ? Math.pow(Math.max(0.05, 1 + v), 0.62) * 0.94
-            : Math.sqrt(Math.max(0.04, 1 - v * v)) * (1 + 0.14 * v);
-          const halfRx = Math.max(0.75, rx * tearProfile);
-          const xShift = tiltX * v * 0.35 + Math.sin(v * 2.6 + cy * 0.11) * (rx * 0.06);
-
-          for (let ox = -irx; ox <= irx; ox++) {
-            const dxLocal = ox - xShift;
-            const u = dxLocal / halfRx;
-            if (Math.abs(u) > 1.08) continue;
-
-            const px = ((Math.round(cx) + ox) % TW + TW) % TW;
-            const idx = rowOff + px;
-
-            // Normalized radial position from droplet center to organic boundary [0..1]
-            const rEdge = Math.min(1.08, Math.hypot(u * (1 - 0.12 * v), v * 0.96) / Math.max(0.35, Math.hypot(u, v) > 1e-4 ? (Math.hypot(u, v) / Math.max(Math.abs(u), Math.abs(v))) : 1));
-            const rSimple = Math.min(1.12, Math.sqrt(u * u * 0.82 + v * v * 0.88) / 0.94);
-            const r = Math.max(Math.abs(u), rSimple);
-            if (r > 1.04) continue;
-
-            const edgeAA = r > 0.92 ? Math.max(0, 1 - (r - 0.92) / 0.12) : 1;
-            const nx = u * 0.85;
-            const ny = v * 0.85;
-
-            // Hollow glassy optics:
-            // 1) Thin crisp crescent highlight along upper-right / lower-right inner rim (r in 0.62..0.94), NOT a solid white blob!
-            const rimBand = Math.max(0, 1 - Math.abs(r - 0.79) / 0.17);
-            const dirRight = Math.max(0, nx * 0.72 - ny * 0.38 + 0.18);
-            const dirBotCaustic = Math.max(0, nx * 0.35 + ny * 0.78 - 0.25) * Math.max(0, 1 - Math.abs(r - 0.68) / 0.22);
-            const spec = (rimBand * Math.pow(dirRight, 1.5) * 145 + dirBotCaustic * 62) * edgeAA;
-
-            // 2) Thin dark meniscus shadow along opposite left/upper-left contour + outer 1px perimeter!
-            const outerHairline = Math.max(0, 1 - Math.abs(r - 0.91) / 0.11);
-            const dirShadow = Math.max(0, -nx * 0.75 + ny * 0.25 + 0.32);
-            const shade = (outerHairline * (34 + 62 * dirShadow) + (r < 0.75 && nx < -0.2 ? 16 * (-nx) : 0)) * edgeAA;
-
-            const aVal = Math.round(Math.min(245, (140 + 95 * Math.max(rimBand, outerHairline)) * edgeAA * strength));
-            if (aVal >= alphaArr[idx]) {
-              const refScale = 6.2 * rBucket * (0.4 + 0.6 * Math.min(1.3, rx / (6 * rBucket)));
-              dxArr[idx] = Math.max(-56, Math.min(56, Math.round(-nx * refScale)));
-              dyArr[idx] = Math.max(-56, Math.min(56, Math.round(-ny * refScale)));
-              specArr[idx] = Math.min(220, Math.round(spec * strength));
-              shadeArr[idx] = Math.min(210, Math.round(shade * strength));
-              alphaArr[idx] = aVal;
-            }
-          }
-        }
-      };
-
-      for (let i = 0; i < nMicro; i++) {
-        const rr = (1.3 + rand() * 1.6) * rBucket;
-        stampDrop(rand() * TW, rand() * TH, rr, rr * (1.15 + rand() * 0.28), 0, 0.65 + rand() * 0.25, 0);
-      }
-      for (let i = 0; i < nMed; i++) {
-        const rx = (2.8 + rand() * 3.2) * rBucket;
-        const ry = rx * (1.35 + rand() * 0.55);
-        const tr = rand() > 0.55 ? (8 + rand() * 20) * rBucket : 0;
-        stampDrop(rand() * TW, rand() * TH, rx, ry, tr, 0.84 + rand() * 0.14, (rand() - 0.5) * 1.5 * rBucket);
-      }
-      for (let i = 0; i < nLarge; i++) {
-        const rx = (5.2 + rand() * 4.4) * rBucket;
-        const ry = rx * (1.48 + rand() * 0.62);
-        const tr = (18 + rand() * 44) * rBucket;
-        stampDrop(rand() * TW, rand() * TH, rx, ry, tr, 0.94, (rand() - 0.5) * 2.4 * rBucket);
-      }
-
-      _cachedFrostRainKey = key;
-      _cachedFrostRainTile = { TW, TH, dxArr, dyArr, specArr, shadeArr, alphaArr };
-      return _cachedFrostRainTile;
-    }
 
     // Procedural shimmering gold-foil / metallic leaf grid tile
     function createGoldFoilTile(baseHex) {
@@ -3783,15 +3663,14 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         inkSpecShine: 88,
         inkShadowAlpha: 52,
         frostScheme: "glacier",
-        frostRainEnable: true,
         frostBlossomEnable: true,
         frostSeed: 1,
+        frostClearness: 100,
         frostGrain: 100,
         frostMeltDepth: 100,
         frostWaterRim: 100,
-        frostEdgeFuzz: 85,
-        frostRainDensity: 82,
-        frostMistAlpha: 20
+        frostEdgeFuzz: 55,
+        frostSpecShine: 105
       }
     };
 
@@ -7240,98 +7119,8 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         return outC;
       }
 
-      // ==================== 霜窗融雪 (frost01_melt_snow · 绵雪碎冰颗粒 + 半融冰蓝晕染 + 1.38液态融水膜 + 雨窗挂珠) ====================
+      // ==================== 冰透凝霜 (frost01_melt_snow · 双层EDT圆弧Snell真折射水滴冰砖 + 碎冰晶面微法线 + 透底蓝沁高光) ====================
       if (fx.version === "frost01_melt_snow") {
-        const curBgMode = state._renderingBgMode || state.bgMode;
-        const bgRef = (curBgMode === "original") ? bgCanvas : blurBgCanvas;
-        const scheme = FROST_MELT_SCHEMES[fx.frostScheme] || FROST_MELT_SCHEMES.glacier;
-        const grainK = Math.max(0, (fx.frostGrain ?? 100) / 100);
-        const meltK = Math.max(0.2, (fx.frostMeltDepth ?? 100) / 100);
-        const rimK = Math.max(0.2, (fx.frostWaterRim ?? 100) / 100);
-        const fuzzK = Math.max(0, (fx.frostEdgeFuzz ?? 85) / 100);
-        const rainOn = fx.frostRainEnable !== false;
-        const blossomOn = fx.frostBlossomEnable !== false;
-        const rainK = Math.max(0, (fx.frostRainDensity ?? 82) / 100);
-        const mistK = Math.max(0, Math.min(0.85, (fx.frostMistAlpha ?? 20) / 100));
-        const seed = (fx.frostSeed || 1) * 19.37;
-
-        // 1. Optional Rain-Streaked Frosted Windowpane Backdrop (雨窗挂珠 + 微雾纱窗网纹)
-        let mistBgRef = bgRef;
-        if (rainOn && (rainK > 0.02 || mistK > 0.01)) {
-          if (curBgMode !== "transparent" && mistK > 0.01) {
-            const mistC = mkTempCanvas(w, h);
-            const mg = mistC.getContext("2d");
-            mg.drawImage(bgRef, 0, 0, w, h);
-            const lg = mg.createLinearGradient(w * 0.18, 0, w * 0.82, h);
-            lg.addColorStop(0, `rgba(${scheme.mistTop[0]},${scheme.mistTop[1]},${scheme.mistTop[2]},${(mistK * 0.72).toFixed(3)})`);
-            lg.addColorStop(0.5, `rgba(${scheme.mistMid[0]},${scheme.mistMid[1]},${scheme.mistMid[2]},${(mistK * 0.66).toFixed(3)})`);
-            lg.addColorStop(1, `rgba(${scheme.mistBot[0]},${scheme.mistBot[1]},${scheme.mistBot[2]},${(mistK * 0.78).toFixed(3)})`);
-            mg.fillStyle = lg;
-            mg.fillRect(0, 0, w, h);
-            mistBgRef = mistC;
-
-            outCtx.save();
-            outCtx.globalAlpha = Math.min(1, mistK * 1.15);
-            outCtx.drawImage(mistC, 0, 0);
-            outCtx.restore();
-          }
-
-          if (rainK > 0.02) {
-            const tile = getFrostRainWindowTile(fx.frostSeed || 1, fx.frostRainDensity ?? 82, rs);
-            const { TW, TH, dxArr, dyArr, specArr, shadeArr, alphaArr } = tile;
-            const rainC = mkTempCanvas(w, h);
-            const rg = rainC.getContext("2d");
-            const rImg = rg.createImageData(w, h);
-            const rd = rImg.data;
-            let srcBgData = null;
-            if (curBgMode !== "transparent") {
-              srcBgData = mistBgRef.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h).data;
-            }
-            const meshAmp = (curBgMode !== "transparent" && mistK > 0.02) ? Math.round(mistK * 22) : 0;
-
-            for (let y = 0; y < h; y++) {
-              const ty = (y % TH) * TW;
-              const wRow = y * w;
-              for (let x = 0; x < w; x++) {
-                const ti = ty + (x % TW);
-                const dAlpha = alphaArr[ti];
-                if (dAlpha === 0 && meshAmp === 0) continue;
-                const p4 = (wRow + x) * 4;
-
-                if (dAlpha === 0) {
-                  // Subtle 2px frosted window-screen weave matching reference background
-                  if (((x + y) & 1) === 0) {
-                    rd[p4] = 232; rd[p4 + 1] = 238; rd[p4 + 2] = 252; rd[p4 + 3] = meshAmp;
-                  }
-                  continue;
-                }
-
-                const sp = specArr[ti];
-                const sh = shadeArr[ti];
-                if (srcBgData) {
-                  const sx = Math.max(0, Math.min(w - 1, x + dxArr[ti]));
-                  const sy = Math.max(0, Math.min(h - 1, y + dyArr[ti]));
-                  const sp4 = (sy * w + sx) * 4;
-                  const mul = Math.max(0.48, 1 - sh * 0.0031);
-                  rd[p4]     = Math.min(255, Math.round(srcBgData[sp4]     * mul + sp * 0.92));
-                  rd[p4 + 1] = Math.min(255, Math.round(srcBgData[sp4 + 1] * mul + sp * 0.95));
-                  rd[p4 + 2] = Math.min(255, Math.round(srcBgData[sp4 + 2] * mul + sp * 1.00));
-                  rd[p4 + 3] = Math.min(255, Math.round(dAlpha * Math.min(1.15, rainK)));
-                } else {
-                  const isRim = sp >= sh;
-                  rd[p4] = isRim ? 242 : 62;
-                  rd[p4 + 1] = isRim ? 248 : 74;
-                  rd[p4 + 2] = isRim ? 255 : 108;
-                  rd[p4 + 3] = Math.min(185, Math.round((sp * 0.7 + sh * 0.65) * Math.min(1.1, rainK)));
-                }
-              }
-            }
-            rg.putImageData(rImg, 0, 0);
-            outCtx.drawImage(rainC, 0, 0);
-          }
-        }
-
-        // 2. Extract watermark stroke bounds
         const iceArr = new Uint8Array(total);
         let minX = w, minY = h, maxX = -1, maxY = -1;
         for (let i = 0; i < total; i++) {
@@ -7350,7 +7139,20 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
           return outC;
         }
 
-        const pad = Math.ceil(26 * rs);
+        const curBgMode = state._renderingBgMode || state.bgMode;
+        const bgRef = (curBgMode === "original") ? bgCanvas : blurBgCanvas;
+        const scheme = FROST_MELT_SCHEMES[fx.frostScheme] || FROST_MELT_SCHEMES.glacier;
+
+        const clearK = Math.max(0.3, (fx.frostClearness ?? 100) / 100);
+        const rimK   = Math.max(0.2, (fx.frostWaterRim ?? 100) / 100);
+        const grainK = Math.max(0,   (fx.frostGrain ?? 100) / 100);
+        const meltK  = Math.max(0.2, (fx.frostMeltDepth ?? 100) / 100);
+        const frostK = Math.max(0,   (fx.frostEdgeFuzz ?? 55) / 100);
+        const shineK = Math.max(0.2, (fx.frostSpecShine ?? 105) / 100);
+        const blossomOn = fx.frostBlossomEnable !== false;
+        const seed = (fx.frostSeed || 1) * 23.17;
+
+        const pad = Math.ceil(28 * rs);
         const bx0 = Math.max(0, minX - pad), by0 = Math.max(0, minY - pad);
         const bx1 = Math.min(w - 1, maxX + pad), by1 = Math.min(h - 1, maxY + pad);
         const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
@@ -7358,7 +7160,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         const cIceWhite = mkTempCanvas(bw, bh);
         cIceWhite.getContext("2d").drawImage(mkAlpha(iceArr, 255, 255, 255), -bx0, -by0);
 
-        // Soft cool frost shadow beneath melting ice mass (offset slightly bottom-left matching reference lighting)
+        // 0. Tight, ultra-clean glass contact shadow (zero muddy dark smoke halo!)
         {
           const shC = mkTempCanvas(bw, bh);
           const sg = shC.getContext("2d");
@@ -7368,44 +7170,27 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
           tsg.globalCompositeOperation = "source-in";
           tsg.fillStyle = scheme.shadow;
           tsg.fillRect(0, 0, bw, bh);
-          sg.filter = `blur(${Math.max(2.4, 6.0 * rs).toFixed(1)}px)`;
-          sg.drawImage(tintSh, -2.6 * rs, 4.2 * rs);
+          sg.filter = `blur(${Math.max(1.5, 3.2 * rs).toFixed(1)}px)`;
+          sg.drawImage(tintSh, -1.5 * rs, 2.4 * rs);
           sg.filter = "none";
           outCtx.save();
-          outCtx.globalAlpha = curBgMode === "transparent" ? 0.32 : 0.46;
+          outCtx.globalAlpha = curBgMode === "transparent" ? 0.14 : 0.16;
           outCtx.drawImage(shC, bx0, by0);
           outCtx.restore();
         }
         drawOuterGlow(outCtx, iceArr);
 
-        const mkField = (rad) => {
+        const mkBlurAlpha = (srcCanvas, rad) => {
           const bc = mkTempCanvas(bw, bh);
           const bg = bc.getContext("2d", { willReadFrequently: true });
           if (rad > 0.15) bg.filter = `blur(${rad.toFixed(2)}px)`;
-          bg.drawImage(cIceWhite, 0, 0);
+          bg.drawImage(srcCanvas, 0, 0);
           bg.filter = "none";
           const d = bg.getImageData(0, 0, bw, bh).data;
           const out = new Float32Array(bw * bh);
           for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 3] / 255;
           return out;
         };
-
-        // Multi-scale fields:
-        // fTight: crisp inner stroke edge; fMid: inner snow recession & water-stain zone; fWide: stroke thickness; fApron: outer liquid water moat!
-        const fTight = mkField(Math.max(0.9, 1.5 * rs));
-        const fMid   = mkField(Math.max(2.0, 4.2 * rs));
-        const fWide  = mkField(Math.max(3.8, 9.2 * rs));
-        const fApron = mkField(Math.max(2.0, 4.6 * rs * Math.min(1.38, rimK)));
-
-        const bgCrop = mkTempCanvas(bw, bh);
-        const bgG = bgCrop.getContext("2d", { willReadFrequently: true });
-        if (curBgMode !== "transparent") {
-          bgG.drawImage(mistBgRef, -bx0, -by0, w, h);
-        } else {
-          bgG.fillStyle = `rgb(${scheme.mistMid[0]},${scheme.mistMid[1]},${scheme.mistMid[2]})`;
-          bgG.fillRect(0, 0, bw, bh);
-        }
-        const bgData = bgG.getImageData(0, 0, bw, bh).data;
 
         const sStep = (e0, e1, v) => {
           const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
@@ -7427,9 +7212,184 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
           return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
         };
 
-        // 5-petal embedded frost blossom inside broad strokes (如参考图中笔画内部自然嵌合的五瓣冰霜白花)
-        const cellSz = Math.max(46, 86 * rs);
-        const frostBlossomAt = (wx, wy) => {
+        // Dual-scale photographic Crushed-Ice Crystal Facet map (coarse blocks + medium facets, smooth & non-gritty)
+        const crackTile = getJadeIceCrackTile();
+        const crackCrop = mkTempCanvas(bw, bh);
+        const ckG = crackCrop.getContext("2d", { willReadFrequently: true });
+        ckG.fillStyle = "#808080";
+        ckG.fillRect(0, 0, bw, bh);
+        const drawCrackPass = (scMul, deg, al, op) => {
+          const pat = ckG.createPattern(crackTile, "repeat");
+          if (!pat) return;
+          ckG.save();
+          ckG.globalCompositeOperation = op;
+          ckG.globalAlpha = al;
+          try {
+            if (typeof DOMMatrix !== "undefined" && pat.setTransform) {
+              const sc = Math.max(0.55, scMul * rs);
+              pat.setTransform(new DOMMatrix().translate(seed * 17, seed * 11).rotate(deg).scale(sc, sc));
+            }
+          } catch (_) {}
+          ckG.fillStyle = pat;
+          ckG.fillRect(0, 0, bw, bh);
+          ckG.restore();
+        };
+        drawCrackPass(1.12, 8, 1.0, "source-over");
+        drawCrackPass(0.66, -34, 0.48, "overlay");
+        const ckRaw = ckG.getImageData(0, 0, bw, bh).data;
+        const ckLum = new Float32Array(bw * bh);
+        for (let i = 0; i < ckLum.length; i++) ckLum[i] = ckRaw[i * 4] / 255;
+
+        // Exact 2D Euclidean Distance Transform + Circular-Arc Dome + Crystalline Micro-Facet Sculpting!
+        // Perturbing the smooth EDT dome subtly with ckLum crystal facets breaks jelly smoothness into authentic sparkling ice facets!
+        const buildEdtIceDome = (alphaArr, roundPx, smoothPx, facetAmp) => {
+          const W = bw + 2, H2 = bh + 2;
+          const field = new Float64Array(W * H2);
+          for (let y = 0; y < bh; y++) {
+            const bRow = y * bw, fRow = (y + 1) * W + 1;
+            for (let x = 0; x < bw; x++) {
+              field[fRow + x] = alphaArr[bRow + x] > 0.22 ? 1e12 : 0;
+            }
+          }
+          const maxD = Math.max(W, H2);
+          const f = new Float64Array(maxD), d = new Float64Array(maxD);
+          const v = new Int32Array(maxD), z = new Float64Array(maxD + 1);
+          const edt1D = (n) => {
+            let k = 0; v[0] = 0; z[0] = -Infinity; z[1] = Infinity;
+            for (let q = 1; q < n; q++) {
+              let cross;
+              do {
+                const j = v[k];
+                cross = ((f[q] + q * q) - (f[j] + j * j)) / (2 * (q - j));
+                if (cross <= z[k]) k--; else break;
+              } while (k >= 0);
+              k++; v[k] = q; z[k] = cross; z[k + 1] = Infinity;
+            }
+            k = 0;
+            for (let q = 0; q < n; q++) {
+              while (z[k + 1] < q) k++;
+              const dq = q - v[k];
+              d[q] = dq * dq + f[v[k]];
+            }
+          };
+          for (let y = 0; y < H2; y++) {
+            const off = y * W;
+            for (let x = 0; x < W; x++) f[x] = field[off + x];
+            edt1D(W);
+            for (let x = 0; x < W; x++) field[off + x] = d[x];
+          }
+          for (let x = 0; x < W; x++) {
+            for (let y = 0; y < H2; y++) f[y] = field[y * W + x];
+            edt1D(H2);
+            for (let y = 0; y < H2; y++) field[y * W + x] = d[y];
+          }
+
+          const R = Math.max(1.5, roundPx);
+          const dome = new Float32Array(bw * bh);
+          const distOut = new Float32Array(bw * bh);
+          for (let y = 0; y < bh; y++) {
+            const bRow = y * bw, fRow = (y + 1) * W + 1;
+            for (let x = 0; x < bw; x++) {
+              const rawDist = Math.sqrt(field[fRow + x]);
+              distOut[bRow + x] = rawDist;
+              const dist = Math.min(R, rawDist);
+              dome[bRow + x] = Math.sqrt(Math.max(0, 2 * R * dist - dist * dist));
+            }
+          }
+
+          const bRad = Math.max(1, Math.round(smoothPx));
+          const tmp = new Float32Array(bw * bh);
+          for (let pass = 0; pass < 2; pass++) {
+            const invW = 1 / (2 * bRad + 1);
+            for (let y = 0; y < bh; y++) {
+              const rOff = y * bw;
+              let sum = dome[rOff] * (bRad + 1);
+              for (let k = 1; k <= bRad; k++) sum += dome[rOff + Math.min(bw - 1, k)];
+              for (let x = 0; x < bw; x++) {
+                tmp[rOff + x] = sum * invW;
+                sum += dome[rOff + Math.min(bw - 1, x + bRad + 1)] - dome[rOff + Math.max(0, x - bRad)];
+              }
+            }
+            for (let x = 0; x < bw; x++) {
+              let sum = tmp[x] * (bRad + 1);
+              for (let k = 1; k <= bRad; k++) sum += tmp[Math.min(bh - 1, k) * bw + x];
+              for (let y = 0; y < bh; y++) {
+                dome[y * bw + x] = sum * invW;
+                sum += tmp[Math.min(bh - 1, y + bRad + 1) * bw + x] - tmp[Math.max(0, y - bRad) * bw + x];
+              }
+            }
+          }
+
+          // Carve crisp crystalline ice micro-facets into the dome surface (breaks jelly sheen into sparkling hard-ice glints!)
+          if (facetAmp > 0.005) {
+            for (let i = 0; i < dome.length; i++) {
+              if (dome[i] > 0.05) {
+                const insideW = Math.min(1, distOut[i] / Math.max(1.5, 2.2 * rs));
+                dome[i] += (ckLum[i] - 0.5) * facetAmp * insideW;
+              }
+            }
+          }
+          return { dome, distOut };
+        };
+
+        const invR = 1 / Math.max(0.5, rs);
+        const fWide = mkBlurAlpha(cIceWhite, Math.max(3.8, 8.8 * rs));
+        const fInTight = mkBlurAlpha(cIceWhite, Math.max(0.85, 1.35 * rs));
+        const fShellSpread = mkBlurAlpha(cIceWhite, Math.max(1.4, 3.3 * rs * Math.min(1.35, rimK)));
+
+        const innerAlpha = new Float32Array(bw * bh);
+        const shellAlpha = new Float32Array(bw * bh);
+        for (let y = 0; y < bh; y++) {
+          const wy = by0 + y;
+          const wRow = wy * w + bx0;
+          const bRow = y * bw;
+          for (let x = 0; x < bw; x++) {
+            const bi = bRow + x;
+            const fs = fShellSpread[bi];
+            if (fs < 0.03) continue;
+            const wx = bx0 + x;
+            const rawA = iceArr[wRow + x] / 255;
+            innerAlpha[bi] = rawA;
+            const thickT = sStep(0.18, 0.72, fWide[bi]);
+
+            const wob = Math.sin(wx * 0.038 * invR + seed) * Math.cos(wy * 0.041 * invR - seed * 0.6) * 0.038
+                      + (valNoise(wx * 0.09 * invR, wy * 0.09 * invR) - 0.5) * 0.052;
+            const th = (0.41 - 0.21 * thickT * Math.min(1.3, rimK)) + wob;
+            let shA = Math.max(rawA, sStep(th, th + 0.09, fs));
+
+            // Delicate frosty snow crystals clinging to cold sections of edge
+            if (frostK > 0.05 && fInTight[bi] > 0.10 && rawA < 0.85) {
+              const coldPatch = valNoise(wx * 0.026 * invR + 7.1, wy * 0.026 * invR - 4.3);
+              if (coldPatch > 0.48) {
+                const spic = valNoise(wx * 0.55 * invR + seed, wy * 0.55 * invR - seed);
+                const fz = sStep(0.56 - 0.12 * Math.min(1.2, frostK), 0.76, spic) * sStep(0.10, 0.42, fInTight[bi]) * ((coldPatch - 0.48) * 1.9);
+                shA = Math.max(shA, Math.min(1, fz * frostK));
+              }
+            }
+            shellAlpha[bi] = Math.min(1, shA);
+          }
+        }
+
+        // Build Crisp Hard-Ice Domes (tighter smoothPx = 2.2px + crystalline facet sculpting -> crisp carved ice, NEVER soft jelly!)
+        const { dome: domeOuter, distOut: distOuter } = buildEdtIceDome(shellAlpha, 12.8 * rs * (0.75 + 0.25 * rimK), 2.2 * rs, 0.85 * rs * grainK);
+        const { dome: domeInner } = buildEdtIceDome(innerAlpha, 5.8 * rs, 1.4 * rs, 0.52 * rs * grainK);
+
+        const bgCrop = mkTempCanvas(bw, bh);
+        const bgG = bgCrop.getContext("2d", { willReadFrequently: true });
+        if (curBgMode !== "transparent") {
+          bgG.drawImage(bgRef, -bx0, -by0, w, h);
+        } else {
+          const lg = bgG.createLinearGradient(0, 0, bw, bh);
+          lg.addColorStop(0, `rgb(${scheme.envTop[0]},${scheme.envTop[1]},${scheme.envTop[2]})`);
+          lg.addColorStop(1, `rgb(${scheme.envBot[0]},${scheme.envBot[1]},${scheme.envBot[2]})`);
+          bgG.fillStyle = lg;
+          bgG.fillRect(0, 0, bw, bh);
+        }
+        const bgData = bgG.getImageData(0, 0, bw, bh).data;
+
+        // Soft organic 5-petal embedded frost blossom (feathered softly into snow-frost crystals)
+        const cellSz = Math.max(54, 96 * rs);
+        const frostBlossomAt = (wx, wy, fineN) => {
           if (!blossomOn) return 0;
           const gx0 = Math.floor(wx / cellSz), gy0 = Math.floor(wy / cellSz);
           let best = 0;
@@ -7437,18 +7397,18 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
             for (let ox = -1; ox <= 1; ox++) {
               const cxId = gx0 + ox, cyId = gy0 + oy;
               const hSel = hash2(cxId * 7 + 31, cyId * 13 + 17);
-              if (hSel > 0.52) continue;
-              const jx = (cxId + 0.20 + 0.60 * hash2(cxId + 5, cyId + 9)) * cellSz;
-              const jy = (cyId + 0.20 + 0.60 * hash2(cxId + 19, cyId + 23)) * cellSz;
+              if (hSel > 0.40) continue;
+              const jx = (cxId + 0.22 + 0.56 * hash2(cxId + 5, cyId + 9)) * cellSz;
+              const jy = (cyId + 0.22 + 0.56 * hash2(cxId + 19, cyId + 23)) * cellSz;
               const dx = wx - jx, dy = wy - jy;
-              const rad = cellSz * (0.24 + 0.13 * hash2(cxId + 41, cyId + 3));
+              const rad = cellSz * (0.22 + 0.11 * hash2(cxId + 41, cyId + 3));
               const dist = Math.hypot(dx, dy);
               if (dist > rad * 1.15) continue;
               const ang = Math.atan2(dy, dx) + hSel * 6.283;
-              const pet = 0.64 + 0.36 * Math.cos(5 * ang);
-              const nr = dist / (rad * pet);
+              const pet = 0.66 + 0.34 * Math.cos(5 * ang) + (fineN - 0.5) * 0.14;
+              const nr = dist / Math.max(1, rad * pet);
               if (nr < 1.0) {
-                const body = Math.pow(1 - nr * nr, 0.75) * sStep(0.05, 0.22, nr);
+                const body = Math.pow(1 - nr, 1.55) * sStep(0.05, 0.22, nr);
                 if (body > best) best = body;
               }
             }
@@ -7456,226 +7416,206 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
           return best;
         };
 
-        // Build unified liquid-apron silhouette + inner snow-core boundary + 3D dome height field
-        const hField = new Float32Array(bw * bh);
-        const apronMask = new Float32Array(bw * bh);
-        const snowCoreArr = new Float32Array(bw * bh);
-        const fuzzMask = new Float32Array(bw * bh);
-        const invR = 1 / Math.max(0.5, rs);
+        // Prebuild Luminous Translucent Glacial Reference Field (iceRef)
+        const refData = new Float32Array(bw * bh * 3);
+        const [sR, sG, sB] = scheme.snow.map(v => v / 255);
+        const [pR, pG, pB] = scheme.pale.map(v => v / 255);
+        const [mR, mG, mB] = scheme.mid.map(v => v / 255);
+        const [dR, dG, dB] = scheme.deep.map(v => v / 255);
+        const [btR, btG, btB] = scheme.backTint;
+        const ovFn = (b, s) => (b < 0.5 ? (2 * b * s) : (1 - 2 * (1 - b) * (1 - s)));
 
         for (let y = 0; y < bh; y++) {
           const wy = by0 + y;
-          const wRow = wy * w + bx0;
           const bRow = y * bw;
+          const vGrad = y / Math.max(1, bh);
           for (let x = 0; x < bw; x++) {
             const bi = bRow + x;
-            const fa = fApron[bi];
-            if (fa < 0.035) continue;
+            const p4 = bi * 4, p3 = bi * 3;
+            const br = bgData[p4] / 255, bgc = bgData[p4 + 1] / 255, bb = bgData[p4 + 2] / 255;
+
             const wx = bx0 + x;
-            const rawA = iceArr[wRow + x] / 255;
-            const ft = fTight[bi];
-            const fm = fMid[bi];
-            const fw = fWide[bi];
-            const thickT = sStep(0.20, 0.72, fw);
+            const ux = wx * invR, uy = wy * invR;
+            const c1 = valNoise(ux * 0.015 + seed * 0.31, uy * 0.015 - seed * 0.23);
+            const c2 = valNoise(ux * 0.038 - seed * 0.17, uy * 0.038 + seed * 0.41);
+            const fineFrost = valNoise(ux * 0.38 + 5.3, uy * 0.38 - 8.7);
+            const microSnow = valNoise(ux * 0.78 - 3.1, uy * 0.78 + 6.4);
+            const crackV = ckLum[bi];
 
-            // Outer clear liquid meltwater rim: extends ~3-5px outside thick strokes, tight ~1.5px on tiny seal characters!
-            const wobble = Math.sin(wx * 0.038 * invR + seed) * Math.cos(wy * 0.041 * invR - seed * 0.7) * 0.048
-                         + (valNoise(wx * 0.09 * invR, wy * 0.09 * invR) - 0.5) * 0.055;
-            const rimThresh = (0.40 - 0.22 * thickT * Math.min(1.28, rimK)) + wobble;
-            const ap = sStep(rimThresh, rimThresh + 0.085, fa);
+            // Vivid glacial snow-to-sapphire cloud coordinate
+            let cloudT = (0.26 * vGrad + 0.62 * sStep(0.18, 0.82, c1 * 0.66 + c2 * 0.34) + 0.26 * (1 - crackV) * grainK) * meltK;
+            const blos = frostBlossomAt(wx, wy, fineFrost);
+            if (blos > 0.01) cloudT = Math.max(0, cloudT * (1 - blos * 0.85) - blos * 0.26);
+            cloudT = Math.max(0, Math.min(1, cloudT - (fineFrost * 0.6 + microSnow * 0.4 - 0.5) * 0.24 * grainK));
 
-            // Crushed-snow core recedes slightly inside broad strokes where melting occurs, leaving a visible clear glassy water moat!
-            const meltRecede = valNoise(wx * 0.045 * invR + 3.1, wy * 0.045 * invR - 5.3);
-            const snowEdgeTh = 0.44 + 0.26 * thickT * meltRecede;
-            let snowCore = thickT > 0.25
-              ? sStep(snowEdgeTh - 0.16, snowEdgeTh + 0.14, ft * 0.65 + fm * 0.35)
-              : rawA;
-
-            // Crystalline snow-fuzz spicules jutting out along frosty (less-melted) sections of stroke edge!
-            let fz = 0;
-            if (fuzzK > 0.02 && ft > 0.08 && snowCore < 0.92) {
-              const coldZone = sStep(0.38, 0.72, 1 - meltRecede);
-              if (coldZone > 0.02) {
-                const nSpic = valNoise(wx * 0.58 * invR + seed, wy * 0.58 * invR - seed);
-                const nFine = hash2((wx * invR * 0.95) | 0, (wy * invR * 0.95) | 0);
-                const needle = nSpic * 0.62 + nFine * 0.38;
-                fz = sStep(0.55 - 0.14 * Math.min(1.25, fuzzK), 0.76, needle) * sStep(0.08, 0.38, ft) * coldZone * Math.min(1.2, fuzzK);
-              }
+            let iR, iG, iB;
+            if (cloudT < 0.28) {
+              const k = cloudT / 0.28;
+              iR = sR + (pR - sR) * k; iG = sG + (pG - sG) * k; iB = sB + (pB - sB) * k;
+            } else if (cloudT < 0.66) {
+              const k = (cloudT - 0.28) / 0.38;
+              iR = pR + (mR - pR) * k; iG = pG + (mG - pG) * k; iB = pB + (mB - pB) * k;
+            } else {
+              const k = (cloudT - 0.66) / 0.34;
+              iR = mR + (dR - mR) * k; iG = mG + (dG - mG) * k; iB = mB + (dB - mB) * k;
             }
 
-            snowCore = Math.min(1, Math.max(snowCore, fz * 0.92));
-            const totalSil = Math.min(1, Math.max(rawA, ap, fz));
-            apronMask[bi] = totalSil;
-            snowCoreArr[bi] = snowCore;
-            fuzzMask[bi] = fz;
+            // Crisp crushed-ice facet contrast + fine sparkling frost grain
+            if (grainK > 0.01) {
+              const cFacet = Math.max(0.22, Math.min(0.97, 0.52 + (crackV - 0.5) * 0.88 * Math.min(1.25, grainK) + (microSnow - 0.5) * 0.20 * grainK));
+              iR = iR * 0.36 + ovFn(iR, cFacet) * 0.64;
+              iG = iG * 0.36 + ovFn(iG, cFacet) * 0.64;
+              iB = iB * 0.36 + ovFn(iB, Math.min(1, cFacet * 1.04)) * 0.64;
+            }
 
-            // Steep liquid outer meniscus + inner stroke relief dome (preserves overlapping strokes & inner triangles!)
-            const apDome = Math.pow(ap, 0.48) * 0.52;
-            const strokeStep = sStep(0.25, 0.85, rawA) * 0.18;
-            const innerDome = (0.36 * ft + 0.36 * fm + 0.28 * fw) * (0.62 + 0.38 * thickT) + strokeStep;
-            hField[bi] = apDome + innerDome;
+            // High optical translucency: background shines & refracts right through the ice!
+            const snowBoost = Math.max(0, 1 - cloudT * 3.0) * 0.26 * frostK + blos * 0.30;
+            const bgShow = Math.max(0.18, Math.min(0.84, (0.46 * clearK) - snowBoost));
+
+            const scrR = 1 - (1 - br) * (1 - iR * 0.50);
+            const scrG = 1 - (1 - bgc) * (1 - iG * 0.52);
+            const scrB = 1 - (1 - bb) * (1 - iB * 0.58);
+            const tintColR = scrR * 0.46 + iR * 0.54;
+            const tintColG = scrG * 0.46 + iG * 0.54;
+            const tintColB = scrB * 0.46 + iB * 0.54;
+
+            refData[p3]     = br  * bgShow + tintColR * (1 - bgShow);
+            refData[p3 + 1] = bgc * bgShow + tintColG * (1 - bgShow);
+            refData[p3 + 2] = bb  * bgShow + tintColB * (1 - bgShow);
           }
         }
 
-        const step1 = Math.max(1, Math.round(1.3 * rs));
-        const step2 = Math.max(2, Math.round(2.9 * rs));
-        const lx = -0.72, ly = -0.64, lz = 0.26;
+        // Physical Dual-Surface Snell's Law + Backlight + Crisp Faceted Ice Specular Evaluator!
+        const angRad = (-132 * Math.PI) / 180;
+        const rLen = Math.hypot(Math.cos(angRad) * 0.65, Math.sin(angRad) * 0.65, 0.75);
+        const rayX = (Math.cos(angRad) * 0.65) / rLen;
+        const rayY = (Math.sin(angRad) * 0.65) / rLen;
+        const rayZ = 0.75 / rLen;
+
+        const evalSnellWater = (domeArr, x, y, flatness, ior, gapPx, bottomAmt, shineAmt, shineExp, shadowAmt, usePureBgMix, isOuter) => {
+          const xm = Math.max(0, x - 1), xp = Math.min(bw - 1, x + 1);
+          const ym = Math.max(0, y - 1), yp = Math.min(bh - 1, y + 1);
+          const bi = y * bw + x;
+          const hC = domeArr[bi];
+          const dx = (domeArr[y * bw + xp] - domeArr[y * bw + xm]) * 0.5;
+          const dy = (domeArr[yp * bw + x] - domeArr[ym * bw + x]) * 0.5;
+          const invFlat = 1 / Math.max(0.08, flatness);
+          const nLen = Math.hypot(dx, dy, invFlat);
+          const nx = -dx / nLen, ny = -dy / nLen, nz = invFlat / nLen;
+
+          const slope = Math.hypot(nx, ny);
+          const dirX = slope > 1e-5 ? (-nx / slope) : 0;
+          const dirY = slope > 1e-5 ? (-ny / slope) : 0;
+          const sinA = slope, cosA = nz;
+          const sinB = sinA / ior;
+          const cosB = Math.sqrt(Math.max(0, 1 - sinB * sinB));
+          const cosC = Math.max(1e-4, cosA * cosB + sinA * sinB);
+          const tanC = Math.sqrt(Math.max(0, 1 / (cosC * cosC) - 1));
+          const sinC = cosC * tanC;
+          const sinD = Math.max(-0.999, Math.min(0.999, sinC * ior));
+          const cosD = Math.sqrt(Math.max(1e-4, 1 - sinD * sinD));
+          const tanD = Math.sqrt(Math.max(0, 1 / (cosD * cosD) - 1));
+          const disp = tanC * hC + tanD * gapPx;
+
+          const cN = grainK * 3.0 * rs;
+          const cDx = (ckLum[y * bw + xm] - ckLum[y * bw + xp]) * cN;
+          const cDy = (ckLum[ym * bw + x] - ckLum[yp * bw + x]) * cN;
+
+          const sx = Math.max(0, Math.min(bw - 1, Math.round(x + dirX * disp + cDx)));
+          const sy = Math.max(0, Math.min(bh - 1, Math.round(y + dirY * disp + cDy)));
+          const sp3 = (sy * bw + sx) * 3;
+          const sp4 = (sy * bw + sx) * 4;
+
+          let cr = refData[sp3], cg = refData[sp3 + 1], cb = refData[sp3 + 2];
+          if (usePureBgMix > 0.01) {
+            const pbr = (bgData[sp4] / 255) * 0.90 + mR * 0.10;
+            const pbg = (bgData[sp4 + 1] / 255) * 0.92 + mG * 0.08;
+            const pbb = (bgData[sp4 + 2] / 255) * 0.88 + dB * 0.12;
+            cr = cr * (1 - usePureBgMix) + pbr * usePureBgMix;
+            cg = cg * (1 - usePureBgMix) + pbg * usePureBgMix;
+            cb = cb * (1 - usePureBgMix) + pbb * usePureBgMix;
+          }
+
+          // Internal refracted bounce backlight
+          const sinC2 = slope * cosB - nz * sinB;
+          const cosC2 = nz * cosB + slope * sinB;
+          const refX = sinC2 * dirX, refY = sinC2 * dirY, refZ = cosC2;
+          const rdot = Math.max(0, refX * rayX + refY * rayY + refZ * rayZ);
+          const refRatio = Math.max(0, refX * rayX + refY * rayY);
+          const backGlow = refRatio * bottomAmt * rdot;
+
+          // Primary inset wet-ice specular ribbon + razor-thin 1.2px opposite-rim liquid meniscus glint!
+          const ndotRay = nx * rayX + ny * rayY + nz * rayZ;
+          const reflZ = rayZ - 2 * ndotRay * nz;
+          const specDot = Math.max(0, -reflZ);
+          let spec = shineAmt * Math.pow(specDot, shineExp);
+
+          if (isOuter) {
+            // Razor-thin ~1.2px liquid meniscus highlight right along distOuter ~ 1.4px (gives crisp wet-ice contour, zero chunky border!)
+            const dEdge = distOuter[bi];
+            const rimLine = Math.max(0, 1 - Math.abs(dEdge - 1.45 * rs) / (1.05 * rs));
+            const grazeGlint = rimLine * Math.pow(Math.max(0, nx * 0.58 + ny * 0.58 + 0.25), 1.6) * 0.56 * shineK;
+            spec += grazeGlint;
+          }
+
+          const nz5 = nz * nz * nz * nz * nz;
+          const edgeSh = Math.pow(Math.max(0, 1 - nz5), 8.5) * shadowAmt;
+
+          const or = Math.min(1, (cr + spec + backGlow * btR) * (1 - edgeSh) + dR * edgeSh * 0.46);
+          const og = Math.min(1, (cg + spec + backGlow * btG) * (1 - edgeSh) + dG * edgeSh * 0.50);
+          const ob = Math.min(1, (cb + spec + backGlow * btB) * (1 - edgeSh * 0.65) + dB * edgeSh * 0.62);
+          return [or, og, ob, spec + backGlow * 0.45, edgeSh];
+        };
 
         const outCrop = mkTempCanvas(bw, bh);
         const ocCtx = outCrop.getContext("2d");
         const ocImg = ocCtx.createImageData(bw, bh);
         const od = ocImg.data;
 
-        const [sR, sG, sB] = scheme.snow;
-        const [pR, pG, pB] = scheme.pale;
-        const [mR, mG, mB] = scheme.mid;
-        const [dR, dG, dB] = scheme.deep;
-        const [stR, stG, stB] = scheme.stain;
-
         for (let y = 0; y < bh; y++) {
-          const wy = by0 + y;
           const bRow = y * bw;
-          const ym1 = Math.max(0, y - step1) * bw, yp1 = Math.min(bh - 1, y + step1) * bw;
-          const ym2 = Math.max(0, y - step2) * bw, yp2 = Math.min(bh - 1, y + step2) * bw;
-          const vGrad = y / Math.max(1, bh);
-
           for (let x = 0; x < bw; x++) {
             const bi = bRow + x;
-            const sil = apronMask[bi];
-            if (sil < 0.015) continue;
+            const shA = shellAlpha[bi];
+            if (shA < 0.015) continue;
 
-            const wx = bx0 + x;
+            const inA = innerAlpha[bi];
+            const ft = fInTight[bi];
+            const pureMoatMix = Math.max(0, 1 - sStep(0.08, 0.62, ft)) * 0.80;
+
+            // Layer 1: Crisp Faceted Outer Clear-Ice Block (tighter specular shineExp = 62 -> sharp wet crystal glints!)
+            const [r1, g1, b1, hi1, es1] = evalSnellWater(
+              domeOuter, x, y,
+              0.30, 1.40, 15.5 * rs * clearK,
+              0.52 * shineK, 1.08 * shineK, 62.0,
+              0.15, pureMoatMix, true
+            );
+
+            let r = r1, g = g1, b = b1, hiTot = hi1;
+
+            // Layer 2: Inner Frozen-Stroke Crystal Carving (sharp crystal bevel inside the ice block)
+            if (ft > 0.02) {
+              const [r2, g2, b2, hi2] = evalSnellWater(
+                domeInner, x, y,
+                0.34, 1.43, 8.5 * rs * clearK,
+                0.40 * shineK, 0.96 * shineK, 68.0,
+                0.13, 0.0, false
+              );
+              const wIn = ft * 0.60;
+              r = r * (1 - wIn) + (r2 * 0.62 + ovFn(r, r2) * 0.38) * wIn + Math.max(0, hi2 - 0.10) * 0.52 * ft;
+              g = g * (1 - wIn) + (g2 * 0.62 + ovFn(g, g2) * 0.38) * wIn + Math.max(0, hi2 - 0.10) * 0.54 * ft;
+              b = b * (1 - wIn) + (b2 * 0.62 + ovFn(b, b2) * 0.38) * wIn + Math.max(0, hi2 - 0.10) * 0.56 * ft;
+              hiTot = Math.max(hi1, hi2);
+            }
+
             const p4 = bi * 4;
-            const snowMask = snowCoreArr[bi];
-            const ft = fTight[bi];
-            const fm = fMid[bi];
-            const fw = fWide[bi];
-            const fz = fuzzMask[bi];
-            const thickT = sStep(0.20, 0.74, fw);
-
-            // Surface normal from liquid-ice height field
-            const xm1 = Math.max(0, x - step1), xp1 = Math.min(bw - 1, x + step1);
-            const xm2 = Math.max(0, x - step2), xp2 = Math.min(bw - 1, x + step2);
-            const gx1 = (hField[bRow + xm1] - hField[bRow + xp1]) * 2.8;
-            const gy1 = (hField[ym1 + x] - hField[yp1 + x]) * 2.8;
-            const gx2 = (hField[bRow + xm2] - hField[bRow + xp2]) * 2.1;
-            const gy2 = (hField[ym2 + x] - hField[yp2 + x]) * 2.1;
-            const gx = gx1 * 0.64 + gx2 * 0.36;
-            const gy = gy1 * 0.64 + gy2 * 0.36;
-            const slope = Math.min(1.45, Math.hypot(gx, gy));
-
-            // 1.38 IOR liquid refraction of windowpane background
-            const refDist = (4.8 + 9.2 * thickT) * rs;
-            const rx = Math.max(0, Math.min(bw - 1, Math.round(x - gx * refDist)));
-            const ry = Math.max(0, Math.min(bh - 1, Math.round(y - gy * refDist)));
-            const rp4 = (ry * bw + rx) * 4;
-            const bgR = bgData[rp4], bgGc = bgData[rp4 + 1], bgB = bgData[rp4 + 2];
-
-            // High-contrast mottled snow-drift vs deep-cobalt meltwater field!
-            const ux = wx * invR, uy = wy * invR;
-            const mCloud1 = valNoise(ux * 0.016 + seed * 0.31, uy * 0.016 - seed * 0.23);
-            const mCloud2 = valNoise(ux * 0.042 - seed * 0.17, uy * 0.042 + seed * 0.41);
-            const driftPatch = mCloud1 * 0.64 + mCloud2 * 0.36;
-            // S-curve contrast on driftPatch so pure white snow patches & rich cobalt ice patches coexist vividly!
-            const patchContrast = sStep(0.24, 0.76, driftPatch);
-
-            let meltT = (
-              0.24 * vGrad +
-              0.56 * patchContrast +
-              0.22 * (1 - thickT) -
-              0.12 * Math.max(0, -(gx * lx + gy * ly))
-            ) * meltK;
-            meltT = Math.max(0, Math.min(1, meltT));
-
-            // Embedded 5-petal snow blossom inside broad strokes
-            const blossom = (fm > 0.40) ? frostBlossomAt(wx, wy) * sStep(0.40, 0.68, fm) : 0;
-            if (blossom > 0.01) {
-              meltT = Math.max(0, meltT * (1 - blossom * 0.88) - blossom * 0.30);
-            }
-
-            // Crushed-ice & shaved-snow multi-scale crystalline facets (both bright snow facets AND deep cobalt ice crevices!)
-            const fineSalt = hash2((ux * 0.88) | 0, (uy * 0.88) | 0);
-            const medShard = valNoise(ux * 0.36 + 11.3, uy * 0.36 - 7.1);
-            const coarseIce = valNoise(ux * 0.15 - 5.7, uy * 0.15 + 13.9);
-            const iceFibers = Math.abs(Math.sin((ux * 0.24 - uy * 0.17) + medShard * 3.6));
-            const crystalRaw = 0.34 * fineSalt + 0.34 * medShard + 0.22 * coarseIce + 0.10 * iceFibers;
-            const crystalSigned = (crystalRaw - 0.5) * 0.72 * grainK;
-
-            // Modulate toneT both ways: dark crystal crevices dip into rich cobalt, bright crystal tips gleam snow-white!
-            const toneT = Math.max(0, Math.min(1, meltT - crystalSigned * 0.58 - fz * 0.38));
-
-            // 4-stop vivid glacial ramp: Snow White -> Pale Frost -> Periwinkle Ice -> Deep Cobalt Meltwater
-            let iR, iG, iB;
-            if (toneT < 0.26) {
-              const k = toneT / 0.26;
-              iR = sR + (pR - sR) * k;
-              iG = sG + (pG - sG) * k;
-              iB = sB + (pB - sB) * k;
-            } else if (toneT < 0.62) {
-              const k = (toneT - 0.26) / 0.36;
-              iR = pR + (mR - pR) * k;
-              iG = pG + (mG - pG) * k;
-              iB = pB + (mB - pB) * k;
-            } else {
-              const k = (toneT - 0.62) / 0.38;
-              iR = mR + (dR - mR) * k;
-              iG = mG + (dG - mG) * k;
-              iB = mB + (dB - mB) * k;
-            }
-
-            // Crisp micro-glints on top 18% snow-crystal tips + frost blossoms (without washing out cobalt zones!)
-            const glint = Math.max(0, crystalRaw - 0.72) * 2.1 * grainK * (1 - toneT * 0.55);
-            const whiten = Math.min(0.90, glint + blossom * 0.82 + fz * 0.55);
-            iR = iR + (255 - iR) * whiten;
-            iG = iG + (255 - iG) * whiten;
-            iB = iB + (255 - iB) * Math.min(0.94, whiten * 1.05);
-
-            // Clear liquid meltwater moat (outside snowCore, inside apronMask) + capillary cobalt water-stain ring!
-            const moatZone = Math.max(0, 1 - snowMask);
-            const stainRing = Math.max(0, 1 - Math.abs(snowMask - 0.35) / 0.35) * (0.45 + 0.55 * meltT) * (1 - fz * 0.75);
-
-            if (stainRing > 0.01) {
-              const stW = Math.min(0.76, stainRing * 0.72 * rimK);
-              iR = iR * (1 - stW) + stR * stW;
-              iG = iG * (1 - stW) + stG * stW;
-              iB = iB * (1 - stW) + stB * stW;
-            }
-
-            // Glassy clear meltwater color in moatZone (refracts window background + cool cobalt water tint)
-            const waterTint = (0.24 + 0.38 * meltT) * Math.min(1.2, rimK);
-            const moatR = bgR * (1 - waterTint) + mR * waterTint * 0.65 + stR * waterTint * 0.35;
-            const moatG = bgGc * (1 - waterTint) + mG * waterTint * 0.65 + stG * waterTint * 0.35;
-            const moatB = bgB * (1 - waterTint) + dB * waterTint * 0.65 + stB * waterTint * 0.35;
-
-            // Packed snow/ice opacity: high on snow drifts, semi-translucent on deep melted blue slush, clear in liquid moat
-            const bodyOpacity = snowMask * (0.95 - 0.24 * toneT);
-            let outR = moatR * (1 - bodyOpacity) + iR * bodyOpacity;
-            let outG = moatG * (1 - bodyOpacity) + iG * bodyOpacity;
-            let outB = moatB * (1 - bodyOpacity) + iB * bodyOpacity;
-
-            // Razor-sharp wet liquid meniscus specular highlight + dark outer refractive hairline!
-            const nz = Math.sqrt(Math.max(0.03, 1 - Math.min(0.97, gx * gx + gy * gy)));
-            const ndotl = Math.max(0, -(gx * lx + gy * ly) + nz * lz * 0.38);
-            const oppFresnel = sStep(0.38, 0.96, slope) * Math.pow(Math.max(0, gx * 0.62 + gy * 0.52), 2.2) * 0.68;
-            const innerRidgeSpec = Math.pow(ndotl, 7.0) * sStep(0.22, 0.68, slope) * 1.28;
-            const outerRimSpec = (Math.pow(ndotl, 5.2) * 1.15 + oppFresnel) * moatZone * sStep(0.18, 0.62, slope);
-            const wetSpec = (innerRidgeSpec * 0.78 + outerRimSpec * 1.05) * Math.min(1.38, rimK) * (1 - fz * 0.65);
-
-            // Subtle dark outer water-tension hairline right at sil boundary (0.25..0.78) on shadow side
-            const outerLip = Math.max(0, 1 - Math.abs(sil - 0.58) / 0.36) * Math.max(0, (gx * lx + gy * ly) + 0.28);
-            const wetShade = Math.min(0.38, outerLip * 0.30 * moatZone);
-
-            outR = Math.max(0, Math.min(255, outR * (1 - wetShade) + wetSpec * 252));
-            outG = Math.max(0, Math.min(255, outG * (1 - wetShade * 0.90) + wetSpec * 254));
-            outB = Math.max(0, Math.min(255, outB * (1 - wetShade * 0.65) + wetSpec * 255));
-
             const finalA = curBgMode === "transparent"
-              ? Math.min(1, sil * (0.38 + 0.62 * snowMask + Math.min(0.62, wetSpec * 0.95 + stainRing * 0.42)))
-              : sil;
+              ? Math.min(1, shA * Math.min(1, 0.34 + 0.36 * inA + hiTot * 0.88 + es1 * 2.4))
+              : shA;
 
-            od[p4]     = Math.round(outR);
-            od[p4 + 1] = Math.round(outG);
-            od[p4 + 2] = Math.round(outB);
+            od[p4]     = Math.max(0, Math.min(255, Math.round(r * 255)));
+            od[p4 + 1] = Math.max(0, Math.min(255, Math.round(g * 255)));
+            od[p4 + 2] = Math.max(0, Math.min(255, Math.round(b * 255)));
             od[p4 + 3] = Math.round(finalA * 255);
           }
         }
@@ -17744,15 +17684,13 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
     bindInkSlider("rngInkShine", "inkSpecShine");
     bindInkSlider("rngInkShadow", "inkShadowAlpha");
 
-    // ==================== 霜窗融雪 (frost01_melt_snow) 专属参数绑定 ====================
+    // ==================== 冰透凝霜 (frost01_melt_snow) 专属参数绑定 ====================
     function syncFrostMeltUI() {
       const fx = state.fx;
       const curScheme = fx.frostScheme || "glacier";
       document.querySelectorAll("#frostSchemeSeg .seg-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.fscheme === curScheme);
       });
-      const chkRain = document.getElementById("chkFrostRainEnable");
-      if (chkRain) chkRain.checked = fx.frostRainEnable !== false;
       const chkBlos = document.getElementById("chkFrostBlossom");
       if (chkBlos) chkBlos.checked = fx.frostBlossomEnable !== false;
       const setR = (rId, vId, val, suf) => {
@@ -17760,38 +17698,28 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         if (r) r.value = val;
         if (v) v.textContent = `${val}${suf}`;
       };
+      setR("rngFrostClear", "valFrostClear", fx.frostClearness ?? 100, "%");
+      setR("rngFrostRim", "valFrostRim", fx.frostWaterRim ?? 100, "%");
       setR("rngFrostGrain", "valFrostGrain", fx.frostGrain ?? 100, "%");
       setR("rngFrostMelt", "valFrostMelt", fx.frostMeltDepth ?? 100, "%");
-      setR("rngFrostRim", "valFrostRim", fx.frostWaterRim ?? 100, "%");
-      setR("rngFrostFuzz", "valFrostFuzz", fx.frostEdgeFuzz ?? 85, "%");
-      setR("rngFrostRain", "valFrostRain", fx.frostRainDensity ?? 82, "%");
-      setR("rngFrostMist", "valFrostMist", fx.frostMistAlpha ?? 20, "%");
+      setR("rngFrostFuzz", "valFrostFuzz", fx.frostEdgeFuzz ?? 55, "%");
+      setR("rngFrostShine", "valFrostShine", fx.frostSpecShine ?? 105, "%");
     }
 
     document.querySelectorAll("#frostSchemeSeg .seg-btn").forEach((btn) => {
       btn.onclick = () => {
         const sc = btn.dataset.fscheme || "glacier";
-        pushFxUndo("切换融雪冰色方案");
+        pushFxUndo("切换冰透色系");
         state.fx.frostScheme = sc;
         syncFrostMeltUI();
         scheduleRender(0);
       };
     });
 
-    const chkFrostRainEl = document.getElementById("chkFrostRainEnable");
-    if (chkFrostRainEl) {
-      chkFrostRainEl.onchange = (e) => {
-        pushFxUndo("开关雨窗挂珠氛围");
-        state.fx.frostRainEnable = Boolean(e.target.checked);
-        syncFrostMeltUI();
-        scheduleRender(0);
-      };
-    }
-
     const chkFrostBlosEl = document.getElementById("chkFrostBlossom");
     if (chkFrostBlosEl) {
       chkFrostBlosEl.onchange = (e) => {
-        pushFxUndo("开关霜花暗纹");
+        pushFxUndo("开关冰花暗纹");
         state.fx.frostBlossomEnable = Boolean(e.target.checked);
         syncFrostMeltUI();
         scheduleRender(0);
@@ -17801,17 +17729,17 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
     const btnFrostShuf = document.getElementById("btnFrostShuffleSeed");
     if (btnFrostShuf) {
       btnFrostShuf.onclick = () => {
-        pushFxUndo("变换冰雪雨珠纹理");
+        pushFxUndo("变换冰裂折光纹理");
         state.fx.frostSeed = ((state.fx.frostSeed || 1) % 89) + 1;
         scheduleRender(0);
-        showToast(`已变换融雪与雨珠排布 #${state.fx.frostSeed}`);
+        showToast(`已变换冰裂晶面排布 #${state.fx.frostSeed}`);
       };
     }
 
     const bindFrostSlider = (id, key) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.onpointerdown = () => pushFxUndo("调节霜窗融雪参数");
+      el.onpointerdown = () => pushFxUndo("调节冰透凝霜参数");
       const handler = (e) => {
         state.fx[key] = parseInt(e.target.value, 10);
         syncFrostMeltUI();
@@ -17820,12 +17748,12 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       el.oninput = handler;
       el.onchange = handler;
     };
+    bindFrostSlider("rngFrostClear", "frostClearness");
+    bindFrostSlider("rngFrostRim", "frostWaterRim");
     bindFrostSlider("rngFrostGrain", "frostGrain");
     bindFrostSlider("rngFrostMelt", "frostMeltDepth");
-    bindFrostSlider("rngFrostRim", "frostWaterRim");
     bindFrostSlider("rngFrostFuzz", "frostEdgeFuzz");
-    bindFrostSlider("rngFrostRain", "frostRainDensity");
-    bindFrostSlider("rngFrostMist", "frostMistAlpha");
+    bindFrostSlider("rngFrostShine", "frostSpecShine");
 
     // ==================== 流行效果 (a06_popular) 黑芯原版 + 白芯A/B 参数绑定 ====================
     const POP_PRESET_CONFIGS = {
@@ -19280,7 +19208,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
       <div class="guide-body" style="gap:10px;font-size:12.6px;line-height:1.62;overflow-y:auto;padding-right:4px;">
         <div style="padding:9px 11px;border-radius:8px;background:rgba(82,199,160,0.12);border:1px solid rgba(82,199,160,0.38);">
           <div style="font-weight:700;color:#96eed0;margin-bottom:4px;font-size:13px;">📅 11月29日 更新（最新）</div>
-          <div>• 古风分类新增<b>「霜窗融雪」</b>：绵雪碎冰结晶颗粒肌理 + 积雪亮白至霁色深钴蓝半融晕染 + 五瓣霜花暗纹 + 1.38 清透液态融水弯月高光膜，内置<b>「🌧️ 雨窗挂珠」</b>独立开关与<b>冰川霁蓝 / 雾紫冰晶 / 薄荷碎冰 / 樱雪冰沙</b> 4 套冰色一键切换</div>
+          <div>• 古风分类新增<b>「冰透凝霜」</b>：外层圆润高透冰砖包裹 + 内层笔画立体冰封浮雕 + 双尺度真实碎冰晶面透底折射与局部凝霜冰花，支持<b>冰川霁蓝 / 雾紫冰晶 / 薄荷碎冰 / 樱雪冰晶</b> 4 套光学冰沁色系切换</div>
           <div>• 古风·稿风 / 填色分类新增<b>「澄波叠影」</b>：完整还原双层外水廓（外描19 + 外描9双水滴）、上清透下菱纹双水滴折射、四向内描亮掐丝、244px 波长水面波浪倒影与暖金透光晕，并附<b>「青柠澄波」「晴澜樱雪」</b>新水色方案</div>
           <div>• 古风分类新增<b>「玄墨凝露」</b>：宣纸浓淡飞白水墨晕染 + 1.41 高折射自适应大小字凝露水滴 + 10px 白缎面柔润包边，支持浓淡宣墨 / 苍劲焦墨切换并自动保留原图朱砂红印</div>
         </div>
@@ -19313,7 +19241,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
   <script>
     (function () {
       var uMask = document.getElementById("updateNoticeMask");
-      var U_KEY = "effectStudio_updateSeen_20261129_v2";
+      var U_KEY = "effectStudio_updateSeen_20261129_v3";
       var uSeen = false;
       try { uSeen = !!localStorage.getItem(U_KEY); } catch (e) {}
       function closeUpdateNotice() {
